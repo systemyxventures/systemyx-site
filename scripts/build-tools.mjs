@@ -388,6 +388,8 @@ function resources() {
   return list;
 }
 
+// Kits whose PDF sends readers here to rate them (the shop has no ratings).
+const RATE_KITS = new Set(['competitor-analysis-kit']);
 function resRow(r, open = false) {
   const base = r.raw;
   const action = r.kind === 'kit'
@@ -415,6 +417,7 @@ function resRow(r, open = false) {
         ${price}
       </dl>
       ${ladder}
+      ${RATE_KITS.has(r.slug) ? `<p class="ladder">Already have this kit? <a href="mailto:${CONTACT}?subject=${encodeURIComponent('My rating: ' + r.name)}">Email me an honest rating</a></p>` : ''}
       <div class="row">${action}<a class="permalink" href="#${esc(r.slug)}">Link to this row</a></div>
     </div>
   </details>`;
