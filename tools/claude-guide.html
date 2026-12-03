@@ -199,7 +199,7 @@
     <label class="fl" for="email">Email address</label>
     <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" maxlength="320">
     <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-    <label class="consent"><input type="checkbox" id="consent" required><span>Email me this tool and add me to The Leverage Point Co list. I may occasionally hear about new tools, and can unsubscribe anytime from any email. (POPIA) <a href="/legal/">Privacy</a></span></label>
+    <label class="consent"><input type="checkbox" id="consent" required><span>Email me this tool, then one short email with tips a week for three weeks, and occasional news from The Leverage Point Co. I can unsubscribe anytime from any email. (POPIA) <a href="/legal/">Privacy</a></span></label>
     <button type="submit" id="btn" class="btn">Send me the guide →</button>
     <p class="spam"><b>Heads up:</b> the email may land in Spam / Junk / Promotions. Mark it &quot;Not spam&quot; so the next one reaches your inbox.</p>
     <p class="err" id="err" role="alert"></p>
@@ -268,7 +268,7 @@
   // Apps Script web app (Sheet "lpc-capture-backup"); the Worker replays them into D1 and sends the tool email.
   // text/plain keeps it a "simple" request (Apps Script web apps do not answer CORS preflight).
   var BACKUP = "https://script.google.com/macros/s/AKfycbxiO6FkPgJYuoSb7wHn31aCODuf798-3-w948bJyemmsxG6HynurxIbo0r5Cr66ts11Jw/exec";
-  var CONSENT = "Email me this tool and add me to The Leverage Point Co list. I may occasionally hear about new tools, and can unsubscribe anytime from any email. (POPIA)";
+  var CONSENT = "Email me this tool, then one short email with tips a week for three weeks, and occasional news from The Leverage Point Co. I can unsubscribe anytime from any email. (POPIA)";
   function backupCapture(payload){
     var fail = function(){ return new Error('We could not reach the sign-up service. Please try again in a minute.'); };
     if (!BACKUP) return Promise.reject(fail());
@@ -304,6 +304,7 @@
       firstName: document.getElementById('fname').value.trim() || null,
       tool: document.getElementById('toolSlug').value,
       consent: true,
+      consent_text: CONSENT,
       website: document.getElementById('website').value,
       video: qs.get('v') || null,
       source: qs.get('src') || 'tool-page',

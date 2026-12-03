@@ -14,8 +14,9 @@ const API = 'https://lpc-api.lpc-api.workers.dev';
 const SITE = 'https://systemyxventures.com';
 // Backup capture path (Apps Script web app of Sheet "lpc-capture-backup"); src/backup-url.txt, or env BACKUP_URL. Empty = no backup.
 const BACKUP_URL = (process.env.BACKUP_URL || (fs.existsSync(path.join(ROOT, 'src/backup-url.txt')) ? fs.readFileSync(path.join(ROOT, 'src/backup-url.txt'), 'utf8') : '')).trim();
-const CONSENT_TEXT = 'Email me this tool and add me to The Leverage Point Co list. I may occasionally hear about new tools, and can unsubscribe anytime from any email. (POPIA)';
-const LEGAL_UPDATED = '2026-10-11'; // bump only when the privacy copy changes (was new Date(): every build rewrote it)
+// Must equal CONSENT_TEXT in leverage-point-capture\worker\wrangler.toml (the welcome series checks it).
+const CONSENT_TEXT = 'Email me this tool, then one short email with tips a week for three weeks, and occasional news from The Leverage Point Co. I can unsubscribe anytime from any email. (POPIA)';
+const LEGAL_UPDATED = '2026-12-03'; // bump only when the privacy copy changes (was new Date(): every build rewrote it)
 const PILLAR_LABEL = { strategy: 'Strategy', ai: 'AI', ops: 'Operations' };
 const TIER_LABEL = { skill: 'Free Claude skill', frame: 'Free template', kit: 'Free kit' };
 
@@ -269,6 +270,7 @@ const FORM_SCRIPT = `<script>
       firstName: document.getElementById('fname').value.trim() || null,
       tool: document.getElementById('toolSlug').value,
       consent: true,
+      consent_text: CONSENT,
       website: document.getElementById('website').value,
       video: qs.get('v') || null,
       source: qs.get('src') || 'tool-page',
@@ -514,7 +516,7 @@ function legalPage() {
   <h2>Why</h2>
   <ul>
     <li>To send you the tool you asked for.</li>
-    <li>With your consent, to email you occasionally about new tools and kits.</li>
+    <li>With your consent, to send you three short weekly emails with tips after you sign up, and to email you occasionally about new tools and kits.</li>
     <li>To see which tools are useful, and to stop abuse.</li>
   </ul>
   <h2>Who processes it</h2>
