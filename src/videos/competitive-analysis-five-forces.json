@@ -1,0 +1,85 @@
+{
+ "number": 3,
+ "duration": "PT10M17S",
+ "lead": "Porter's five forces are five pressures that decide who keeps the money in a market: rivals, buyers, suppliers, new entrants and substitutes. A product can be wanted by everyone and still leave you almost no profit.",
+ "summary": "This video shows how to check whether a business idea can keep a worthwhile profit: why a sold-out flight left airlines about nine dollars a passenger, what a ten percent price cut does if you keep ten cents of every dollar, the five forces as five questions you can answer on paper, and how to match your answer to the strongest pressure. It includes a live run of the free Five Forces Scanner on an example planner idea, and what such a scan can't see.",
+ "chapters": [
+  {
+   "t": "0:00",
+   "title": "Will you actually keep the money?"
+  },
+  {
+   "t": "0:45",
+   "title": "Wanted isn't the same as profitable"
+  },
+  {
+   "t": "1:00",
+   "title": "Every seat sold, about nine dollars a passenger"
+  },
+  {
+   "t": "1:55",
+   "title": "Porter's five forces: five questions"
+  },
+  {
+   "t": "2:07",
+   "title": "Rivals and buyers: who pushes your price down"
+  },
+  {
+   "t": "2:35",
+   "title": "Suppliers and new entrants: who can move your costs and copy you"
+  },
+  {
+   "t": "3:23",
+   "title": "Substitutes: when buyers do it another way"
+  },
+  {
+   "t": "3:42",
+   "title": "Patching the wrong hole: your leverage point"
+  },
+  {
+   "t": "4:12",
+   "title": "A better lock while a window is open"
+  },
+  {
+   "t": "5:01",
+   "title": "Same camera, tougher buyers"
+  },
+  {
+   "t": "6:02",
+   "title": "Set your pass and fail numbers before you look"
+  },
+  {
+   "t": "6:43",
+   "title": "Competitor analysis with AI: a real run"
+  },
+  {
+   "t": "7:32",
+   "title": "The top risk wasn't the rivals"
+  },
+  {
+   "t": "8:15",
+   "title": "What the AI scan can't see"
+  },
+  {
+   "t": "8:35",
+   "title": "Your move this week"
+  },
+  {
+   "t": "9:21",
+   "title": "Wanting isn't keeping"
+  }
+ ],
+ "credits": [
+  "Source: Michael E. Porter, The Five Competitive Forces That Shape Strategy, HBR 2008: https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy",
+  "Source: HBS Institute for Strategy and Competitiveness, The Five Forces: https://www.isc.hbs.edu/strategy/business-strategy/pages/the-five-forces.aspx",
+  "Source: Michael E. Porter interview (HBR): https://www.youtube.com/watch?v=mYF2_FBCvXw",
+  "Source: IATA estimate, 7 June 2026 (airline profit per passenger, 2025): https://www.iata.org/en/pressroom/2026-releases/06-07-middle-east-disruptions-high-fuel-prices-halve-airline-industry-profitability/",
+  "Source: Hamilton Helmer and Chenyi Shi (the copy test, adapted): https://www.youtube.com/watch?v=hKq1_KPSqy0 ; https://www.youtube.com/watch?v=JO-YH4byKr0",
+  "Source: Warren Buffett, 1991 shareholder letter: https://www.berkshirehathaway.com/letters/1991.html",
+  "Source: Peter Thiel, Competition Is for Losers, Y Combinator 2014: https://rosetta.to/u/ycombinator/competition-is-for-losers-with-peter-thiel-how-to-start-a-startup-2014-5",
+  "Source: McGahan and Porter, How Much Does Industry Matter, Really? 1997 (US publicly traded companies): https://ideas.repec.org/a/bla/stratm/v18y1997is1p15-30.html",
+  "Source: Amazon KDP print cost and royalty pages (seen in the recorded run): https://kdp.amazon.com/en_US/help/topic/G201834330 ; https://kdp.amazon.com/en_US/help/topic/G201834340",
+  "AI disclosure: the narration is my own voice. The illustrations start from AI-generated images that are redrawn and animated with code. The screen recording is a real run of the tool, with the waiting time cut.",
+  "Not affiliated with or endorsed by any company, publisher or person named in this video, including Amazon, Etsy, Notion, IATA, OpenAI and Anthropic; the credits below name the sources of the facts and ideas used."
+ ]
+}
