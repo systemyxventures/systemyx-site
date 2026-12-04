@@ -133,7 +133,7 @@ const videoPageIds = () => new Set(videoTools().keys());
 // Newest video that has a page: [slug, tool]. Drives the home page card and the default share image.
 const videosNewestFirst = () => [...videoTools()].sort((a, b) => String(videoRow(b[0]).published_at || '').localeCompare(String(videoRow(a[0]).published_at || '')));
 const latestVideo = () => videosNewestFirst()[0] || null;
-const thumbOf = (tool, q = 'hqdefault') => `https://i.ytimg.com/vi/${seo.ytId(tool)}/${q}.jpg`;
+const thumbOf = (tool, q = 'maxresdefault') => `https://i.ytimg.com/vi/${seo.ytId(tool)}/${q}.jpg`;
 const trimDesc = (s, n = 158) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
 
 function videoPage(slug, tool) {
@@ -440,7 +440,7 @@ function resRow(r, open = false) {
 // A resource's video thumbnail (the tool that owns the video, or the kit's parent tool).
 function cardThumb(r) {
   const own = r.kind === 'tool' ? r.raw : (r.raw.upgrades_from ? cat.tools.find(t => t.slug === r.raw.upgrades_from) : null);
-  return own && seo.ytId(own) ? `<img class="thumb" src="${thumbOf(own)}" width="480" height="360" alt="" loading="lazy" decoding="async">` : '';
+  return own && seo.ytId(own) ? `<img class="thumb" src="${thumbOf(own)}" width="1280" height="720" alt="" loading="lazy" decoding="async">` : '';
 }
 
 function indexPage() {
@@ -582,7 +582,7 @@ function homePage() {
     const yt = seo.ytId(t);
     const href = t.type === 'guide' && !hasPartial(t.slug) ? esc(t.download_url) : `/tools/${esc(t.slug)}.html?src=home${t.video_slug ? '&amp;v=' + encodeURIComponent(t.video_slug) : ''}`;
     return `
-    <a class="tool-card" href="${href}">${yt ? `<img class="thumb" src="${thumbOf(t)}" width="480" height="360" alt="" loading="lazy" decoding="async">` : ''}<span class="badge">${t.type === 'guide' ? 'Guide' : 'Free tool'}</span><span class="t-name">${esc(cleanName(t.name))}</span><span class="t-hook">${esc(t.hook || t.tagline || '')}</span><span class="t-go">${t.type === 'guide' ? 'Read it free' : 'Get it free'} →</span></a>`;
+    <a class="tool-card" href="${href}">${yt ? `<img class="thumb" src="${thumbOf(t)}" width="1280" height="720" alt="" loading="lazy" decoding="async">` : ''}<span class="badge">${t.type === 'guide' ? 'Guide' : 'Free tool'}</span><span class="t-name">${esc(cleanName(t.name))}</span><span class="t-hook">${esc(t.hook || t.tagline || '')}</span><span class="t-go">${t.type === 'guide' ? 'Read it free' : 'Get it free'} →</span></a>`;
   }).join('');
   const body = `
 <div class="hero wrap home-hero">

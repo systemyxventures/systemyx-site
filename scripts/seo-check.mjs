@@ -52,6 +52,9 @@ for (const rel of pages) {
   }
   const embed = html.includes('class="vplayer"');
   if (embed !== types.includes('VideoObject')) fail(rel, embed ? 'YouTube embed without VideoObject' : 'VideoObject without a YouTube embed');
+  // Creator 2026-12-04: video pictures looked square and cut off (4:3 hqdefault plus a fixed height). Cards use the 16:9 picture and height:auto.
+  if (/i\.ytimg\.com\/vi\/[^"]+\/(hq|sd)?default\.jpg"/.test(html)) fail(rel, 'uses a 4:3 YouTube picture (use maxresdefault)');
+  if (html.includes('class="thumb"') && !/\.thumb\{[^}]*height:auto/.test(html)) fail(rel, '.thumb without height:auto (picture gets cut off)');
   if (/<iframe[^>]+youtube/i.test(html)) fail(rel, 'static YouTube iframe in HTML (the player must be created on click, no autoplay on load)');
 }
 for (const u of sitemap) {
