@@ -68,3 +68,13 @@
   .foot-note{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);letter-spacing:.04em;line-height:1.7;}
 
   @media (max-width:600px){ .wrap{padding-left:18px;padding-right:18px;} .hero{padding-top:40px;padding-bottom:28px;} section{padding-top:40px;padding-bottom:40px;} }
+
+  .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px;}
+  .creds div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .creds b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:5px;}
+  .creds span{font-size:14px;color:var(--ink-soft);line-height:1.5;}
+  .exp{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:15px;}
+  .exp th{text-align:left;font-weight:600;color:var(--ink);padding:11px 18px 11px 0;vertical-align:top;white-space:nowrap;border-bottom:1px solid var(--line);}
+  .exp td{color:var(--ink-soft);padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5;}
+  @media (max-width:700px){ .creds{grid-template-columns:1fr;} .exp th{white-space:normal;width:32%;} }
+  a.btn:not(.ghost):not(.alt),button.btn{color:#FFFCFF;}

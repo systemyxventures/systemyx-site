@@ -4,17 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Claude Efficiency System — The Leverage Point Co</title>
-<meta name="description" content="Free guide: get better results from the same Claude usage. What drives your limits, which model and effort to pick, prompts that work, and how to plan around the windows. Sourced to Anthropic&#39;s own documentation.">
+<title>Claude Usage Guide — The Leverage Point Co</title>
+<meta name="description" content="Free Claude guide: set Claude up well, pick the right model and effort, and make your limits last longer. Comes with a file and a prompt so Claude can tailor it to you.">
 <link rel="canonical" href="https://systemyxventures.com/tools/claude-guide.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="The Leverage Point Co">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The Claude Efficiency System — The Leverage Point Co">
-<meta property="og:description" content="Free guide: get better results from the same Claude usage. What drives your limits, which model and effort to pick, prompts that work, and how to plan around the windows. Sourced to Anthropic&#39;s own documentation.">
+<meta property="og:title" content="Claude Usage Guide — The Leverage Point Co">
+<meta property="og:description" content="Free Claude guide: set Claude up well, pick the right model and effort, and make your limits last longer. Comes with a file and a prompt so Claude can tailor it to you.">
 <meta property="og:url" content="https://systemyxventures.com/tools/claude-guide.html">
 <meta property="og:image" content="https://i.ytimg.com/vi/jsWlR9phruo/maxresdefault.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"The Claude Efficiency System","description":"Free guide: get better results from the same Claude usage. What drives your limits, which model and effort to pick, prompts that work, and how to plan around the windows. Sourced to Anthropic's own documentation.","url":"https://systemyxventures.com/tools/claude-guide.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"The Leverage Point Co","url":"https://systemyxventures.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"The Claude Efficiency System","description":"Free Claude guide: set Claude up well, pick the right model and effort, and make your limits last longer. Comes with a file and a prompt so Claude can tailor it to you.","url":"https://systemyxventures.com/tools/claude-guide.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"The Leverage Point Co","url":"https://systemyxventures.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://systemyxventures.com/"},{"@type":"ListItem","position":2,"name":"Tools & kits","item":"https://systemyxventures.com/tools/"},{"@type":"ListItem","position":3,"name":"The Claude Efficiency System","item":"https://systemyxventures.com/tools/claude-guide.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,6 +93,16 @@
   .foot-note{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);letter-spacing:.04em;line-height:1.7;}
 
   @media (max-width:600px){ .wrap{padding-left:18px;padding-right:18px;} .hero{padding-top:40px;padding-bottom:28px;} section{padding-top:40px;padding-bottom:40px;} }
+
+  .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px;}
+  .creds div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .creds b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:5px;}
+  .creds span{font-size:14px;color:var(--ink-soft);line-height:1.5;}
+  .exp{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:15px;}
+  .exp th{text-align:left;font-weight:600;color:var(--ink);padding:11px 18px 11px 0;vertical-align:top;white-space:nowrap;border-bottom:1px solid var(--line);}
+  .exp td{color:var(--ink-soft);padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5;}
+  @media (max-width:700px){ .creds{grid-template-columns:1fr;} .exp th{white-space:normal;width:32%;} }
+  a.btn:not(.ghost):not(.alt),button.btn{color:#FFFCFF;}
 
   /* capture form, index cards, legal (build-tools) */
   .capture{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;}
@@ -178,7 +191,7 @@
 
 <div class="topbar">
   <div class="wrap">
-    <a class="mark" href="/" aria-label="The Leverage Point Co home"><span>LP</span></a>
+    <a class="mark mark-img" href="/" aria-label="The Leverage Point Co home"><img src="/assets/icon-96.png" width="30" height="30" alt="" style="display:block;border-radius:6px"></a>
     <div class="brand"><a href="/">The Leverage Point Co</a></div>
     <nav class="topnav" aria-label="Main"><a href="/tools/" aria-current="page">Tools &amp; kits</a><a href="/about/">About</a></nav>
   </div>
@@ -186,8 +199,8 @@
 
 <div class="hero wrap">
   <div class="eyebrow">AI · Free guide</div>
-  <h1>The Claude Efficiency System</h1>
-  <p class="golden-thread">A plain-English guide to better results from the same Claude usage: one chat per task, the right model and effort for each job, prompts that avoid rework, and how to plan around your limits. Every claim is sourced to Anthropic's own pages.</p>
+  <h1>Claude Usage Guide</h1>
+  <p class="golden-thread">Get more out of the Claude plan you already have. Read the guide yourself, or give it to Claude with one prompt and let Claude tell you which five changes would help you most.</p>
 </div>
 
 <section class="wrap" id="get">
@@ -211,16 +224,35 @@
 <input type="hidden" id="btnLabel" value="Send me the guide →">
 <div id="toolbody" hidden>
 <section class="wrap">
-  <h2>Your guide</h2>
-  <p class="lead">A PDF, sized to read on your phone. Last verified against Anthropic's documentation on <b>2026-10-16</b>.</p>
+  <h2>The quick way: let Claude read it for you</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span class="t"><b><a href="/tools/claude-usage-guide.md" download>Download the guide as a file for Claude</a></b> (a text file, not made for reading).</span></li>
+    <li><span class="n">2</span><span class="t"><b>Open a new chat in Claude</b>, attach the file and paste the prompt below.</span></li>
+    <li><span class="n">3</span><span class="t"><b>Answer its questions.</b> You get at most five changes, with the text to paste and where to click.</span></li>
+  </ol>
+  <div class="promptwrap">
+    <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+    <pre class="prompt" id="prompt">I've attached the Claude Usage Guide. Use it to help me set Claude up for the way I work.
+
+First ask me up to six short questions, in one message: what I use Claude for most, which plan I have, which apps I use (chat, Cowork, Claude Code), what annoys me most (limits, weak answers, repeating myself, setup), which connectors and projects I have, and how much time I want to spend on this. If you can see my memory or past chats, use them and leave out what you already know. Then wait for my answers.
+
+After that, give me:
+1. At most five changes, the one with the biggest effect first. For each: what to change, where to click or what text to paste, why it fits what I told you, which section of the guide it comes from, and how I'll notice in a week that it worked.
+2. The exact text for my account instructions, under 100 words. If a project would help me, also the instructions for that project.
+3. Which parts of the guide I can ignore, in one or two lines.
+
+Rules: Don't guess about my work, ask. Don't change any setting yourself. Claude changes often, so if you can search the web, check any price, limit, model name or menu before you rely on it, and tell me where it differs from the guide. If my setup is already good, say so and give me fewer changes.</pre>
+  </div>
+  <h2 style="margin-top:36px">The other way: read it yourself</h2>
+  <p class="lead">The same guide as a PDF, made to read on a phone. Each section shows when it was last checked (6 November to 4 December 2026).</p>
   <p><a class="btn" href="/tools/claude-guide.pdf" download>Download the PDF →</a></p>
   <h2 style="margin-top:36px">What's inside</h2>
   <ol class="steps">
-    <li><span class="n">1</span><span class="t"><b>What actually drives your usage.</b> The two limits, what spends them, and how to stop wasting them.</span></li>
-    <li><span class="n">2</span><span class="t"><b>Model and effort by task.</b> A decision table, so you pay for power only when the job needs it.</span></li>
-    <li><span class="n">3</span><span class="t"><b>Prompts that work.</b> The five-part prompt with before-and-after examples.</span></li>
-    <li><span class="n">4</span><span class="t"><b>Files, projects, memory, connectors</b> and when to move to Claude Code.</span></li>
-    <li><span class="n">5</span><span class="t"><b>A one-page cheat sheet</b> and four checks to run on your own account.</span></li>
+    <li><span class="n">1</span><span class="t"><b>The setup in 10 steps,</b> and the 10 rules that matter most.</span></li>
+    <li><span class="n">2</span><span class="t"><b>Which model and how much effort</b> for which kind of work.</span></li>
+    <li><span class="n">3</span><span class="t"><b>What uses up your limits,</b> and the habits that stretch them.</span></li>
+    <li><span class="n">4</span><span class="t"><b>Chat, Cowork or Claude Code,</b> and when to use connectors, skills and projects.</span></li>
+    <li><span class="n">5</span><span class="t"><b>Plans compared</b> by how much usage you get for your money.</span></li>
   </ol>
   <p class="lead">More free tools and kits: <a href="/tools/">see the full library</a>.</p>
 </section>
@@ -228,8 +260,8 @@
 </div>
 
 <section class="wrap byline" aria-label="About the author">
-  <div class="by-mark" aria-hidden="true">LP</div>
-  <p><b>Made by an industrial engineer (B.Eng) with a software and business-intelligence background.</b> I am building an AI-powered business operating system in public, one system at a time, and every free tool here comes from a real video. <a href="/about/">About The Leverage Point Co →</a></p>
+  <div class="by-mark" aria-hidden="true" style="background:none"><img src="/assets/icon-96.png" width="100%" alt="" style="display:block;border-radius:8px"></div>
+  <p><b>Made by an industrial engineer (B.Eng) who builds data systems for a living.</b> The free tools here are the ones I use in the videos, on real runs. <a href="/about/">About The Leverage Point Co →</a></p>
 </section>
 <footer>
   <div class="wrap">
