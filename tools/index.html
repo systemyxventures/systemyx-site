@@ -7,6 +7,9 @@
 <title>Tools &amp; kits — The Leverage Point Co</title>
 <meta name="description" content="Free tools and paid kits from The Leverage Point Co, one leverage point at a time.">
 <link rel="canonical" href="https://systemyxventures.com/tools/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:site_name" content="The Leverage Point Co">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tools &amp; kits — The Leverage Point Co">
@@ -92,6 +95,16 @@
   .foot-note{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);letter-spacing:.04em;line-height:1.7;}
 
   @media (max-width:600px){ .wrap{padding-left:18px;padding-right:18px;} .hero{padding-top:40px;padding-bottom:28px;} section{padding-top:40px;padding-bottom:40px;} }
+
+  .creds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 18px;}
+  .creds div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .creds b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:5px;}
+  .creds span{font-size:14px;color:var(--ink-soft);line-height:1.5;}
+  .exp{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:15px;}
+  .exp th{text-align:left;font-weight:600;color:var(--ink);padding:11px 18px 11px 0;vertical-align:top;white-space:nowrap;border-bottom:1px solid var(--line);}
+  .exp td{color:var(--ink-soft);padding:11px 0;border-bottom:1px solid var(--line);line-height:1.5;}
+  @media (max-width:700px){ .creds{grid-template-columns:1fr;} .exp th{white-space:normal;width:32%;} }
+  a.btn:not(.ghost):not(.alt),button.btn{color:#FFFCFF;}
 
   /* capture form, index cards, legal (build-tools) */
   .capture{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px;}
@@ -227,7 +240,7 @@
 
 <header class="topbar">
   <div class="wrap">
-    <a class="mark" href="/" aria-label="The Leverage Point Co home"><span>LP</span></a>
+    <a class="mark mark-img" href="/" aria-label="The Leverage Point Co home"><img src="/assets/icon-96.png" width="30" height="30" alt="" style="display:block;border-radius:6px"></a>
     <div class="brand"><a href="/">The Leverage Point Co</a></div>
     <nav class="topnav" aria-label="Main"><a href="/tools/" aria-current="page">Tools &amp; kits</a><a href="/about/">About</a></nav>
   </div>
@@ -242,7 +255,7 @@
   <h2 id="start-h">Start here</h2>
   <div class="start-cards">
     <a class="start-card" href="#bmc-stress-tester"><img class="thumb" src="https://i.ytimg.com/vi/NX88x0fg6Bw/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="badge b-tool">Free tool</span><span class="t-name">Business Model Stress-Tester</span><span class="t-hook">Find the block of your business model that fails first.</span></a>
-    <a class="start-card" href="#claude-guide"><span class="badge b-guide">Guide</span><span class="t-name">The Claude Efficiency System</span><span class="t-hook">Get better results from the same Claude usage.</span></a>
+    <a class="start-card" href="#claude-guide"><span class="badge b-guide">Guide</span><span class="t-name">Claude Usage Guide</span><span class="t-hook">Give it to Claude and get the five changes that help you most.</span></a>
   </div>
 </section>
 <section class="wrap controls" id="controls" aria-label="Find a resource" hidden>
@@ -300,8 +313,8 @@
 </section>
 <section class="wrap vgroup" aria-labelledby="vh-customer-discovery-and-jobs-to-be-done">
   <span class="vkicker">From the video · 5 November 2026</span>
-  <h2 class="vh" id="vh-customer-discovery-and-jobs-to-be-done">Everyone Says Your Business Idea Is Great? Test This First</h2><p class="lead"><a href="/videos/customer-discovery-and-jobs-to-be-done.html">Watch the video: chapters &amp; transcript →</a></p>
-  <details class="res" id="riskiest-guess-finder" data-type="tool" data-topics="customer-discovery,validation,strategy" data-search="riskiest guess finder find the guess your idea rests on, and test it the cheapest way. paste your idea. get your five riskiest guesses scored, the leverage point, and the cheapest test with a pass line and a fail line you set in advance. anyone with a business or product idea they have not tested yet, who wants to know what to test first, before it costs money. a prompt you paste into claude (free tier is fine, no connectors): five riskiest guesses with risk and cost-to-test scores, the ranked order with the leverage point, one test on the cheapest rung (existing behaviour first, then a smoke test, conversations only if you want them) with a pass and a fail line to set before you run it, and how to read the result. customer-discovery validation strategy free tool everyone says your business idea is great? test this first">
+  <h2 class="vh" id="vh-customer-discovery-and-jobs-to-be-done">How to Test a Business Idea Before You Build It</h2><p class="lead"><a href="/videos/customer-discovery-and-jobs-to-be-done.html">Watch the video: chapters &amp; transcript →</a></p>
+  <details class="res" id="riskiest-guess-finder" data-type="tool" data-topics="customer-discovery,validation,strategy" data-search="riskiest guess finder find the guess your idea rests on, and test it the cheapest way. paste your idea. get your five riskiest guesses scored, the leverage point, and the cheapest test with a pass line and a fail line you set in advance. anyone with a business or product idea they have not tested yet, who wants to know what to test first, before it costs money. a prompt you paste into claude (free tier is fine, no connectors): five riskiest guesses with risk and cost-to-test scores, the ranked order with the leverage point, one test on the cheapest rung (existing behaviour first, then a smoke test, conversations only if you want them) with a pass and a fail line to set before you run it, and how to read the result. customer-discovery validation strategy free tool how to test a business idea before you build it">
     <summary>
       <h3 class="t-head">Riskiest Guess Finder <span class="badge b-tool">Free tool</span></h3>
       <span class="t-hook">Find the guess your idea rests on, and test it the cheapest way.</span>
@@ -318,7 +331,7 @@
       <div class="row"><a class="btn" href="/tools/riskiest-guess-finder.html?src=tools-index&amp;v=customer-discovery-and-jobs-to-be-done">Get it free →</a><a class="permalink" href="#riskiest-guess-finder">Link to this row</a></div>
     </div>
   </details>
-  <details class="res" id="business-idea-test-kit" data-type="kit" data-topics="customer-discovery,validation,strategy" data-search="business idea test kit - evidence ladder plan run the test your riskiest guess needs, cheapest rung first. review-scan prompts, a smoke-test page and ad prompts, pass/fail templates and an optional conversation guide: everything you need to run the test the free riskiest guess finder names first. anyone who has run the free riskiest guess finder and has a test card to act on. a pdf with review-scan prompts, smoke-test page and ad prompts, pass/fail templates and an optional conversation guide, plus a worked example, nine root-cause prompts, an action menu, a priority matrix, and a tracker spreadsheet (blank and example copies). customer-discovery validation strategy kit everyone says your business idea is great? test this first">
+  <details class="res" id="business-idea-test-kit" data-type="kit" data-topics="customer-discovery,validation,strategy" data-search="business idea test kit - evidence ladder plan run the test your riskiest guess needs, cheapest rung first. review-scan prompts, a smoke-test page and ad prompts, pass/fail templates and an optional conversation guide: everything you need to run the test the free riskiest guess finder names first. anyone who has run the free riskiest guess finder and has a test card to act on. a pdf with review-scan prompts, smoke-test page and ad prompts, pass/fail templates and an optional conversation guide, plus a worked example, nine root-cause prompts, an action menu, a priority matrix, and a tracker spreadsheet (blank and example copies). customer-discovery validation strategy kit how to test a business idea before you build it">
     <summary>
       <h3 class="t-head">Business Idea Test Kit - Evidence Ladder Plan <span class="badge b-kit">Kit</span></h3>
       <span class="t-hook">Run the test your riskiest guess needs, cheapest rung first.</span>
@@ -376,16 +389,16 @@
 </section>
 <section class="wrap vgroup" aria-labelledby="vh-guides">
   <h2 class="vh" id="vh-guides">Guides &amp; references</h2>
-  <details class="res" id="claude-guide" data-type="guide" data-topics="claude,ai,productivity,prompting" data-search="the claude efficiency system get better results from the same claude usage. a plain-english guide to better results from the same claude usage: what drives your limits, which model and effort to pick, prompts that work, and how to plan around the windows. operators and professionals who use claude for real work and either hit usage limits or get average output. a pdf you can read on your phone: the two limits and what spends them, a model-and-effort decision table, the five-part prompt with before-and-after examples, when to move to claude code, and a one-page cheat sheet. sourced to anthropic documentation and dated. claude ai productivity prompting guide ">
+  <details class="res" id="claude-guide" data-type="guide" data-topics="claude,ai,productivity,prompting" data-search="claude usage guide give it to claude and get the five changes that help you most. get more out of the claude plan you already have. read the guide yourself, or give it to claude with one prompt and let claude tell you what to change. anyone who uses claude for real work and hits the limits, or gets average answers. the guide as a file for claude with a setup prompt: claude asks you up to six questions and gives you at most five changes, with the text to paste. and the same guide as a pdf for your phone: setup in 10 steps, models and effort, what uses up your limits, and plans compared. facts link to anthropic pages, and each section shows when it was last checked. claude ai productivity prompting guide ">
     <summary>
-      <h3 class="t-head">The Claude Efficiency System <span class="badge b-guide">Guide</span></h3>
-      <span class="t-hook">Get better results from the same Claude usage.</span>
+      <h3 class="t-head">Claude Usage Guide <span class="badge b-guide">Guide</span></h3>
+      <span class="t-hook">Give it to Claude and get the five changes that help you most.</span>
     </summary>
     <div class="body">
       <dl>
-        <dt>What it does</dt><dd>A plain-English guide to better results from the same Claude usage: what drives your limits, which model and effort to pick, prompts that work, and how to plan around the windows.</dd>
-        <dt>Who it's for</dt><dd>Operators and professionals who use Claude for real work and either hit usage limits or get average output.</dd>
-        <dt>What you get</dt><dd>A PDF you can read on your phone: the two limits and what spends them, a model-and-effort decision table, the five-part prompt with before-and-after examples, when to move to Claude Code, and a one-page cheat sheet. Sourced to Anthropic documentation and dated.</dd>
+        <dt>What it does</dt><dd>Get more out of the Claude plan you already have. Read the guide yourself, or give it to Claude with one prompt and let Claude tell you what to change.</dd>
+        <dt>Who it's for</dt><dd>Anyone who uses Claude for real work and hits the limits, or gets average answers.</dd>
+        <dt>What you get</dt><dd>The guide as a file for Claude with a setup prompt: Claude asks you up to six questions and gives you at most five changes, with the text to paste. And the same guide as a PDF for your phone: setup in 10 steps, models and effort, what uses up your limits, and plans compared. Facts link to Anthropic pages, and each section shows when it was last checked.</dd>
         
       </dl>
       

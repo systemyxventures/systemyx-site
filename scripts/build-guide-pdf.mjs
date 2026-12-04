@@ -1,4 +1,4 @@
-// npm run build-guide-pdf: src/guides/claude-guide-v1.md -> tools/claude-guide.pdf (A5, phone-readable, running header with the last-verified date).
+// npm run build-guide-pdf: src/guides/claude-guide-v2.md -> tools/claude-guide.pdf (A5, phone-readable, running header with the last-verified date).
 // The markdown is the source; edit it, bump "Last verified", re-run, commit both. Needs Chrome or Edge (headless print).
 import fs from 'fs';
 import os from 'os';
@@ -9,7 +9,7 @@ import { marked } from 'marked';
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'src/guides/claude-guide-v1.md');
+const SRC = path.join(ROOT, 'src/guides/claude-guide-v2.md');
 const OUT = path.join(ROOT, 'tools/claude-guide.pdf');
 const md = fs.readFileSync(SRC, 'utf8').replace(/\r\n/g, '\n');
 const verified = (md.match(/\*\*Last verified:\*\*\s*(\d{4}-\d{2}-\d{2})/) || [])[1];
@@ -18,7 +18,7 @@ if (!verified) throw new Error('no "Last verified" date in the markdown');
 marked.setOptions({ gfm: true, breaks: true });
 const body = marked.parse(md);
 
-const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The Claude Efficiency System</title>
+const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Claude Usage Guide</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
 @page{size:148mm 210mm;margin:20mm 13mm 17mm}
@@ -57,18 +57,18 @@ execFileSync(browser, ['--headless=new', '--disable-gpu', '--no-pdf-header-foote
 const pdf = await PDFDocument.load(fs.readFileSync(OUT));
 const sans = await pdf.embedFont(StandardFonts.HelveticaBold), mono = await pdf.embedFont(StandardFonts.Courier);
 const pages = pdf.getPages(), mm = v => v * 72 / 25.4, grey = rgb(.36, .33, .39), red = rgb(.722, .047, .035);
+const icon = await pdf.embedPng(fs.readFileSync(path.join(ROOT, 'assets/icon-96.png')));
 pages.forEach((pg, i) => {
   const { width: w, height: h } = pg.getSize(), x0 = mm(13), x1 = w - mm(13), y = h - mm(11);
-  pg.drawRectangle({ x: x0, y: y - 2, width: mm(6.2), height: mm(4.2), color: red });
-  pg.drawText('LP', { x: x0 + 3.2, y: y + 1, size: 6.5, font: mono, color: rgb(1, 1, 1) });
-  pg.drawText('The Leverage Point Co  |  Claude Efficiency System', { x: x0 + mm(8), y: y + 1, size: 7, font: mono, color: grey });
-  const right = `Last verified ${verified}`;
+  pg.drawImage(icon, { x: x0, y: y - 3, width: mm(4.6), height: mm(4.6) });
+  pg.drawText('The Leverage Point Co  |  Claude Usage Guide', { x: x0 + mm(8), y: y + 1, size: 7, font: mono, color: grey });
+  const right = `Checked 6 Nov to 4 Dec 2026`;
   pg.drawText(right, { x: x1 - mono.widthOfTextAtSize(right, 7), y: y + 1, size: 7, font: mono, color: grey });
   pg.drawLine({ start: { x: x0, y: y - 6 }, end: { x: x1, y: y - 6 }, thickness: .5, color: rgb(.85, .83, .86) });
   const foot = 'systemyxventures.com/tools  |  one tool at a time', pn = `${i + 1} / ${pages.length}`;
   pg.drawText(foot, { x: x0, y: mm(9), size: 6.5, font: mono, color: rgb(.55, .52, .56) });
   pg.drawText(pn, { x: x1 - mono.widthOfTextAtSize(pn, 6.5), y: mm(9), size: 6.5, font: mono, color: rgb(.55, .52, .56) });
 });
-pdf.setTitle('The Claude Efficiency System'); pdf.setAuthor('The Leverage Point Co'); pdf.setSubject(`Last verified ${verified}`);
+pdf.setTitle('Claude Usage Guide'); pdf.setAuthor('The Leverage Point Co'); pdf.setSubject(`Last verified ${verified}`);
 fs.writeFileSync(OUT, await pdf.save());
 console.log(`wrote tools/claude-guide.pdf (${fs.statSync(OUT).size} B), last verified ${verified}`);
