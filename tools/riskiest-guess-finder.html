@@ -205,6 +205,27 @@
 .transcript summary{cursor:pointer;font-weight:600;}
 .transcript p{margin-top:12px;color:var(--ink-soft);font-size:15px;line-height:1.7;}
 .credits p{color:var(--muted);font-size:13px;margin-top:8px;max-width:70ch;}
+
+  #result{padding-top:28px;padding-bottom:28px;}
+  .rc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px;max-width:520px;}
+  .rc ul,.rc ol{list-style:none;margin:0 0 14px;padding:0;}
+  .rc-cap{color:var(--ink-soft);font-size:13px;line-height:1.55;margin-bottom:14px;}
+  .rc-bars li{display:grid;grid-template-columns:104px 1fr 30px;gap:10px;align-items:center;font-size:13px;margin-bottom:8px;}
+  .rc-track{height:10px;border-radius:6px;background:var(--surface2);overflow:hidden;}
+  .rc-track span{display:block;height:100%;background:#8E8894;border-radius:6px;}
+  .rc-track span.top{background:var(--strategy);}
+  .rc-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .rc-blocks li{border:1px solid var(--line);border-top:4px solid #C9A227;border-radius:8px;padding:8px 7px;font-size:11.5px;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:6px;overflow-wrap:break-word;}
+  .rc-blocks li.r{border-color:var(--strategy);border-top-width:4px;background:rgba(190,16,16,.18);}
+  .rc-blocks li.g{border-top-color:#3FA66A;}
+  .rc ol.rc-guesses{counter-reset:g;}
+  .rc-guesses li{counter-increment:g;position:relative;padding:0 0 10px 26px;font-size:13.5px;line-height:1.45;}
+  .rc-guesses li::before{content:counter(g);position:absolute;left:0;top:0;font-weight:700;color:var(--ink-soft);}
+  .rc-guesses li:first-child::before{color:var(--ink);background:var(--strategy);border-radius:5px;width:18px;text-align:center;}
+  .rc-guesses small{display:block;color:var(--ink-soft);font-size:12px;margin-top:2px;}
+  .rc-guesses b.hi{color:#F0625C;}
+  .rc-verdict{font-size:14.5px;line-height:1.55;margin-bottom:10px;}
+  .rc-also{color:var(--ink-soft);font-size:13px;line-height:1.55;}
 </style>
 </head>
 <body>
@@ -220,13 +241,21 @@
 <div class="hero wrap">
   <div class="eyebrow">Strategy · Free Claude skill</div>
   <h1>The Riskiest Guess Finder</h1>
-  <p class="golden-thread">Your idea is a prototype. Find the guess it rests on, then test it the cheapest way. This runs the same analysis from the video on your own idea — five guesses scored for risk and cost-to-test, the ranked order, and one test with a pass line and a fail line you set before you run it. You don't need to talk to anyone to start.</p>
+  <p class="golden-thread">Find the guess your idea rests on, and the cheapest way to test it. Describe your idea to a free Claude account in a sentence or two. It takes about two minutes.</p>
 </div>
-<section class="wrap vid" id="video" aria-label="Watch the video">
-  <div class="vplayer" data-yt="8M6IpFpWObU" data-title="How to Test a Business Idea Before You Build It">
-    <button type="button" class="vplay" aria-label="Play video: How to Test a Business Idea Before You Build It"><img src="https://i.ytimg.com/vi/8M6IpFpWObU/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="vtri" aria-hidden="true"></span></button>
+<section class="wrap" id="result" aria-label="Example result">
+  <div class="rc">
+    <p class="rc-cap">A real result, 20 October 2026, for this idea: weekly paper planners for freelancers who work from home</p>
+    <ol class="rc-guesses">
+      <li><span>They have a problem bad enough to buy a planner for</span><small>Risk: <b class="hi">High</b> · To test: <b>Cheap</b></small></li>
+      <li><span>A new planner will not get buried among others</span><small>Risk: <b class="hi">High</b> · To test: <b>Cheap</b></small></li>
+      <li><span>They will pick a freelancer design over a generic one</span><small>Risk: <b class="hi">High</b> · To test: <b>Moderate</b></small></li>
+      <li><span>They search Amazon when they have this problem</span><small>Risk: <b>Medium</b> · To test: <b>Cheap</b></small></li>
+      <li><span>They will come back for the next one</span><small>Risk: <b>Medium</b> · To test: <b>Costly</b></small></li>
+    </ol>
+    <p class="rc-verdict"><b>Test this first: the first guess.</b> Read the reviews of similar planners. Two to three hours, nothing to spend.</p>
+    <p class="rc-also">You also get a pass line and a fail line to set before you look.</p>
   </div>
-  <p class="vlinks"><a href="https://www.youtube.com/watch?v=8M6IpFpWObU" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="/videos/customer-discovery-and-jobs-to-be-done.html">Chapters &amp; transcript</a></p>
 </section>
 
 <section class="wrap" id="get">
@@ -248,6 +277,12 @@
 </section>
 <input type="hidden" id="toolSlug" value="riskiest-guess-finder">
 <input type="hidden" id="btnLabel" value="Send me the tool →">
+<section class="wrap vid" id="video" aria-label="Watch the video">
+  <div class="vplayer" data-yt="8M6IpFpWObU" data-title="How to Test a Business Idea Before You Build It">
+    <button type="button" class="vplay" aria-label="Play video: How to Test a Business Idea Before You Build It"><img src="https://i.ytimg.com/vi/8M6IpFpWObU/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="vtri" aria-hidden="true"></span></button>
+  </div>
+  <p class="vlinks"><a href="https://www.youtube.com/watch?v=8M6IpFpWObU" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="/videos/customer-discovery-and-jobs-to-be-done.html">Chapters &amp; transcript</a></p>
+</section>
 <div id="toolbody" hidden>
 <section class="wrap">
   <h2>How to use it</h2>
@@ -347,7 +382,7 @@ Plain English, systems lens, smart peer — not a textbook. Be honest about seve
   var qs = new URLSearchParams(location.search);
   function reveal(){ if (body) body.hidden = false; }
   // Opened from the delivery email (?via=email) or by a returning visitor: they have the tool, so drop the form.
-  function already(){ reveal(); var g = document.getElementById('get'); if (g) g.hidden = true; }
+  function already(){ reveal(); var g = document.getElementById('get'); if (g) g.hidden = true; var rc = document.getElementById('result'); if (rc) rc.hidden = true; }
   var returning = false;
   try { returning = !!localStorage.getItem('lpc_tool_' + document.getElementById('toolSlug').value); } catch(e) {}
   if (qs.get('via') === 'email' || returning) already();

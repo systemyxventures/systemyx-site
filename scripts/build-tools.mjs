@@ -16,7 +16,12 @@ const SITE = 'https://systemyxventures.com';
 const BACKUP_URL = (process.env.BACKUP_URL || (fs.existsSync(path.join(ROOT, 'src/backup-url.txt')) ? fs.readFileSync(path.join(ROOT, 'src/backup-url.txt'), 'utf8') : '')).trim();
 // Must equal CONSENT_TEXT in leverage-point-capture\worker\wrangler.toml (the welcome series checks it).
 const CONSENT_TEXT = 'Email me this tool, then one short email with tips a week for three weeks, and occasional news from The Leverage Point Co. I can unsubscribe anytime from any email. (POPIA)';
-const LEGAL_UPDATED = '2026-12-03'; // bump only when the privacy copy changes (was new Date(): every build rewrote it)
+// Cloudflare Web Analytics (free, no cookies). src/analytics-token.txt holds the public site token; no file = no counting and no privacy sentence.
+const TOKEN_FILE = path.join(ROOT, 'src/analytics-token.txt');
+const ANALYTICS_TOKEN = fs.existsSync(TOKEN_FILE) ? fs.readFileSync(TOKEN_FILE, 'utf8').trim() : '';
+if (ANALYTICS_TOKEN && !/^[a-f0-9]{32}$/.test(ANALYTICS_TOKEN)) throw new Error('src/analytics-token.txt must be 32 hex characters');
+const BEACON = ANALYTICS_TOKEN ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${ANALYTICS_TOKEN}"}'></script>\n` : '';
+const LEGAL_UPDATED = ANALYTICS_TOKEN ? '2026-12-09' : '2026-12-03'; // bump only when the privacy copy changes (was new Date(): every build rewrote it)
 const PILLAR_LABEL = { strategy: 'Strategy', ai: 'AI', ops: 'Operations' };
 const TIER_LABEL = { skill: 'Free Claude skill', frame: 'Free template', kit: 'Free kit' };
 
@@ -113,7 +118,7 @@ ${landmarks ? '<main>' : ''}${body}${landmarks ? '</main>' : ''}${byline ? BYLIN
   </div>
 </footer>
 ${script}
-</body>
+${BEACON}</body>
 </html>
 `;
 }
@@ -235,7 +240,7 @@ const FORM_SCRIPT = `<script>
   var qs = new URLSearchParams(location.search);
   function reveal(){ if (body) body.hidden = false; }
   // Opened from the delivery email (?via=email) or by a returning visitor: they have the tool, so drop the form.
-  function already(){ reveal(); var g = document.getElementById('get'); if (g) g.hidden = true; }
+  function already(){ reveal(); var g = document.getElementById('get'); if (g) g.hidden = true; var rc = document.getElementById('result'); if (rc) rc.hidden = true; }
   var returning = false;
   try { returning = !!localStorage.getItem('lpc_tool_' + document.getElementById('toolSlug').value); } catch(e) {}
   if (qs.get('via') === 'email' || returning) already();
@@ -327,6 +332,50 @@ const FORM_SCRIPT = `<script>
 })();
 </script>`;
 
+// Result card: one real, dated run of the tool, shown before the form (meta.result in src/tools/<slug>.html). Never invented output.
+const RISK = { r: 'Fragile', y: 'Watch', g: 'Solid' };
+function resultCard(r) {
+  if (!r) return '';
+  const main = r.bars ? `<ul class="rc-bars">${r.bars.map(([n, v], i) => `
+      <li><span>${esc(n)}</span><span class="rc-track" aria-hidden="true"><span${i === 0 ? ' class="top"' : ''} style="width:${v * 20}%"></span></span><b>${v}/5</b></li>`).join('')}
+    </ul>` : r.blocks ? `<ul class="rc-blocks">${r.blocks.map(([n, k]) => `
+      <li class="${k}"><span>${esc(n)}</span><b>${RISK[k]}</b></li>`).join('')}
+    </ul>` : `<ol class="rc-guesses">${r.guesses.map(([g, risk, cost]) => `
+      <li><span>${esc(g)}</span><small>Risk: <b${risk === 'High' ? ' class="hi"' : ''}>${esc(risk)}</b> · To test: <b>${esc(cost)}</b></small></li>`).join('')}
+    </ol>`;
+  return `
+<section class="wrap" id="result" aria-label="Example result">
+  <div class="rc">
+    <p class="rc-cap">${esc(r.caption)}</p>
+    ${main}
+    <p class="rc-verdict"><b>${esc(r.verdict)}</b> ${esc(r.verdict_text)}</p>
+    <p class="rc-also">${esc(r.also)}</p>
+  </div>
+</section>`;
+}
+const RESULT_CSS = `
+  #result{padding-top:28px;padding-bottom:28px;}
+  .rc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px;max-width:520px;}
+  .rc ul,.rc ol{list-style:none;margin:0 0 14px;padding:0;}
+  .rc-cap{color:var(--ink-soft);font-size:13px;line-height:1.55;margin-bottom:14px;}
+  .rc-bars li{display:grid;grid-template-columns:104px 1fr 30px;gap:10px;align-items:center;font-size:13px;margin-bottom:8px;}
+  .rc-track{height:10px;border-radius:6px;background:var(--surface2);overflow:hidden;}
+  .rc-track span{display:block;height:100%;background:#8E8894;border-radius:6px;}
+  .rc-track span.top{background:var(--strategy);}
+  .rc-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+  .rc-blocks li{border:1px solid var(--line);border-top:4px solid #C9A227;border-radius:8px;padding:8px 7px;font-size:11.5px;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between;gap:6px;overflow-wrap:break-word;}
+  .rc-blocks li.r{border-color:var(--strategy);border-top-width:4px;background:rgba(190,16,16,.18);}
+  .rc-blocks li.g{border-top-color:#3FA66A;}
+  .rc ol.rc-guesses{counter-reset:g;}
+  .rc-guesses li{counter-increment:g;position:relative;padding:0 0 10px 26px;font-size:13.5px;line-height:1.45;}
+  .rc-guesses li::before{content:counter(g);position:absolute;left:0;top:0;font-weight:700;color:var(--ink-soft);}
+  .rc-guesses li:first-child::before{color:var(--ink);background:var(--strategy);border-radius:5px;width:18px;text-align:center;}
+  .rc-guesses small{display:block;color:var(--ink-soft);font-size:12px;margin-top:2px;}
+  .rc-guesses b.hi{color:#F0625C;}
+  .rc-verdict{font-size:14.5px;line-height:1.55;margin-bottom:10px;}
+  .rc-also{color:var(--ink-soft);font-size:13px;line-height:1.55;}
+`;
+
 function toolPage(tool) {
   const p = readPartial(tool.slug);
   const meta = p ? p.meta : {};
@@ -369,14 +418,15 @@ function toolPage(tool) {
   <div class="eyebrow">${esc(eyebrow)}</div>
   <h1>${esc(meta.title || tool.name)}</h1>
   <p class="golden-thread">${lede}</p>
-</div>${embed}
-${formBlock(tool)}
+</div>${meta.result ? `${resultCard(meta.result)}
+${formBlock(tool)}${embed}` : `${embed}
+${formBlock(tool)}`}
 <div id="toolbody" hidden>
 ${toolBody}${skillNote(tool.slug)}
 </div>
 ${kitBlock}`;
   return shell({ title: `${meta.title || tool.name} — The Leverage Point Co`, description: meta.description || tool.tagline,
-    body, canonical: url, script: FORM_SCRIPT + (yid ? seo.EMBED_SCRIPT : ''), extraCss: yid ? seo.EMBED_CSS : '', ogType: 'website', ogImage: yid ? seo.ytThumb(tool) : '', nav: 'tools', byline: true, jsonLd: [...ldNodes, seo.breadcrumbs([{ name: 'Home', url: `${SITE}/` }, { name: 'Tools & kits', url: `${SITE}/tools/` }, { name: cleanName(tool.name), url }])] });
+    body, canonical: url, script: FORM_SCRIPT + (yid ? seo.EMBED_SCRIPT : ''), extraCss: (yid ? seo.EMBED_CSS : '') + (meta.result ? RESULT_CSS : ''), ogType: 'website', ogImage: yid ? seo.ytThumb(tool) : '', nav: 'tools', byline: true, jsonLd: [...ldNodes, seo.breadcrumbs([{ name: 'Home', url: `${SITE}/` }, { name: 'Tools & kits', url: `${SITE}/tools/` }, { name: cleanName(tool.name), url }])] });
 }
 
 // ---- /tools/ index: Start here, filters + search, resources grouped under video headings (newest first).
@@ -528,7 +578,7 @@ function legalPage() {
     <li><b>Abuse protection:</b> a one-way scrambled (salted hash) form of your IP address, used only to limit repeated sign-ups. We never store the IP address itself.</li>
     <li><b>Email delivery:</b> which emails we sent you and whether delivery worked.</li>
     <li><b>Clicks:</b> which tool and kit links are clicked, without your name or email.</li>
-    <li><b>Purchases:</b> if you buy a kit, Lemon Squeezy processes the payment and shares your email and order with us so we can support you.</li>
+${ANALYTICS_TOKEN ? `    <li><b>Visits:</b> we count visits with Cloudflare Web Analytics, which sets no cookies and does not follow you to other sites; it shows us totals such as which page was read, where visitors came from, and their country and type of device.</li>\n` : ''}    <li><b>Purchases:</b> if you buy a kit, Lemon Squeezy processes the payment and shares your email and order with us so we can support you.</li>
   </ul>
   <h2>Why</h2>
   <ul>
