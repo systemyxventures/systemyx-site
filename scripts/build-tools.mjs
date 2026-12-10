@@ -588,7 +588,7 @@ function homePage() {
 <div class="hero wrap home-hero">
   <div class="eyebrow">Business strategy · AI · Systems thinking</div>
   <h1>Find the one part of your business that decides the rest.</h1>
-  <p class="golden-thread">The Leverage Point Co makes videos on business strategy and AI. Each one comes with a free tool you can run in Claude, and a paid kit that takes you further.</p>
+  <p class="golden-thread">The Leverage Point Co makes videos on business strategy and AI. Each one comes with a free tool you can run in Claude.</p>
   <div class="cta-row">
     <a class="btn" href="/tools/">Browse free tools &amp; kits</a>
     <a class="btn ghost" href="https://www.youtube.com/@TheLeveragePointCo?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube</a>
