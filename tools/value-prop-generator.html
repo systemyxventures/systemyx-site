@@ -15,9 +15,10 @@
 <meta property="og:title" content="The Value Prop Generator — The Leverage Point Co">
 <meta property="og:description" content="Your free Value Prop Generator: paste real customer comments and get the top jobs, pains and gains in their own words, three ranked value propositions, a so-what test and a five-person check. Runs in a free Claude account.">
 <meta property="og:url" content="https://systemyxventures.com/tools/value-prop-generator.html">
-<meta property="og:image" content="https://i.ytimg.com/vi/jsWlR9phruo/maxresdefault.jpg">
+<meta property="og:image" content="https://i.ytimg.com/vi/rr9zDeDPbz8/maxresdefault.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Value Prop Generator","description":"Your free Value Prop Generator: paste real customer comments and get the top jobs, pains and gains in their own words, three ranked value propositions, a so-what test and a five-person check. Runs in a free Claude account.","url":"https://systemyxventures.com/tools/value-prop-generator.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"The Leverage Point Co","url":"https://systemyxventures.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"How to Make Your Business Stand Out from the Competition (Read Their 1-Star Reviews)","description":"Your free Value Prop Generator: paste real customer comments and get the top jobs, pains and gains in their own words, three ranked value propositions, a so-what test and a five-person check. Runs in a free Claude account.","thumbnailUrl":["https://i.ytimg.com/vi/rr9zDeDPbz8/maxresdefault.jpg"],"uploadDate":"2026-12-10","embedUrl":"https://www.youtube.com/embed/rr9zDeDPbz8","publisher":{"@type":"Organization","name":"The Leverage Point Co","url":"https://systemyxventures.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","name":"Breadcrumbs","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://systemyxventures.com/"},{"@type":"ListItem","position":2,"name":"Tools & kits","item":"https://systemyxventures.com/tools/"},{"@type":"ListItem","position":3,"name":"Value Prop Generator","item":"https://systemyxventures.com/tools/value-prop-generator.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,6 +186,24 @@
   .more-videos a{color:var(--ink-soft);text-decoration:none;}
   .more-videos a:hover{color:var(--ink);text-decoration:underline;}
   .credits p,.chapters a,.transcript p,.prose p{overflow-wrap:anywhere;}
+
+.vid{padding-top:32px;padding-bottom:8px;border-bottom:none;}
+.vplayer{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.vplayer iframe,.vplay{position:absolute;inset:0;width:100%;height:100%;border:0;}
+.vplay{display:block;padding:0;margin:0;background:#000;cursor:pointer;}
+.vplay img{width:100%;height:100%;object-fit:cover;display:block;}
+.vtri{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--strategy);box-shadow:0 4px 24px rgba(0,0,0,.5);}
+.vtri::after{content:"";position:absolute;left:30px;top:22px;border-left:26px solid var(--ink);border-top:16px solid transparent;border-bottom:16px solid transparent;}
+.vplay:focus-visible{outline:3px solid var(--ai);outline-offset:-3px;}
+.vlinks{margin-top:12px;font-size:14px;color:var(--muted);}
+.vlinks a{color:var(--ink-soft);}
+.chapters{list-style:none;display:grid;gap:6px;margin-top:12px;font-size:15px;}
+.chapters a{text-decoration:none;color:var(--ink-soft);}
+.chapters a:hover{color:var(--ink);text-decoration:underline;}
+.chapters .ts,.transcript .ts{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-right:10px;}
+.transcript summary{cursor:pointer;font-weight:600;}
+.transcript p{margin-top:12px;color:var(--ink-soft);font-size:15px;line-height:1.7;}
+.credits p{color:var(--muted);font-size:13px;margin-top:8px;max-width:70ch;}
 </style>
 </head>
 <body>
@@ -202,6 +221,12 @@
   <h1>The Value Prop Generator</h1>
   <p class="golden-thread">Your customers have already written what makes them choose. Paste 10 to 30 real comments about your rivals or similar products and this reads them for you: the top jobs, pains and gains in their own words with a quote each, three ranked value propositions, a so-what test for each, the one to try first and a short check to run with five real people. It never invents a quote and never says whether your idea is good.</p>
 </div>
+<section class="wrap vid" id="video" aria-label="Watch the video">
+  <div class="vplayer" data-yt="rr9zDeDPbz8" data-title="How to Make Your Business Stand Out from the Competition (Read Their 1-Star Reviews)">
+    <button type="button" class="vplay" aria-label="Play video: How to Make Your Business Stand Out from the Competition (Read Their 1-Star Reviews)"><img src="https://i.ytimg.com/vi/rr9zDeDPbz8/maxresdefault.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="vtri" aria-hidden="true"></span></button>
+  </div>
+  <p class="vlinks"><a href="https://www.youtube.com/watch?v=rr9zDeDPbz8" target="_blank" rel="noopener">Watch on YouTube</a></p>
+</section>
 
 <section class="wrap" id="get">
   <h2>Get the tool</h2>
@@ -400,6 +425,20 @@ Never say whether my idea is good or bad, will work or will fail, or whether to 
       try { document.execCommand('copy'); btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy'; }, 2500); } catch(e) {}
       s.removeAllRanges();
     });
+  });
+})();
+</script><script>
+(function(){
+  var p = document.querySelector('.vplayer[data-yt]'); if (!p) return;
+  var b = p.querySelector('.vplay'); if (!b) return;
+  b.addEventListener('click', function(){
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(p.getAttribute('data-yt')) + '?autoplay=1&rel=0';
+    f.title = p.getAttribute('data-title') || 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    p.replaceChild(f, b); f.focus();
   });
 })();
 </script>
