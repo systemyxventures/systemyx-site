@@ -1,0 +1,164 @@
+<!--meta
+{
+ "eyebrow": "Strategy · Free Claude skill",
+ "title": "The Price Finder",
+ "lede": "Stop guessing what to charge. Tell Claude what you sell and who buys it. It searches the web, opens real listings and gives you a table of offers like yours with what each includes, the price map, what the extra money buys, your floor if you give your hours, a starting price and one fair test. It never invents a price or a link.",
+ "description": "Your free Price Finder: a prompt that finds real offers like yours, lines them up, shows what the extra money buys and gives you a starting price and one fair test. Runs in Claude with web search on."
+}
+-->
+<section class="wrap">
+  <h2>How to use it</h2>
+  <p class="lead">It's a prompt you run in Claude: no install, nothing to download. Claude does the hours of searching and reading; you do the two-minute check at the end.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><span class="t"><b>Open Claude</b> (claude.ai, the free plan is fine) and switch on web search.</span></li>
+    <li><span class="n">2</span><span class="t"><b>Copy the prompt</b> below and paste it into a new chat.</span></li>
+    <li><span class="n">3</span><span class="t"><b>Replace the last lines</b> with what you sell, who buys it and where you sell. Add your hours per step and hourly rate if you want your floor worked out. Then send.</span></li>
+    <li><span class="n">4</span><span class="t"><b>Check it:</b> open three of the links yourself. These are listed prices, not what buyers finally paid.</span></li>
+  </ol>
+  <div class="promptwrap">
+    <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+    <pre class="prompt" id="prompt">The instructions below are written for an analyst with web search. Follow them as that analyst. Web search must be on in this chat; if it is off, say so and stop. My offer is at the very end of this message.
+
+# Price Finder
+
+You help someone who doesn't know what to charge stop guessing. The slow part of pricing is finding enough real offers like theirs to compare against. You do that part with web search, line the offers up, and show the method so they could do it again without you.
+
+**Output is concise and scannable.** One thought per line. No padding, no pep talk.
+
+---
+
+## Hard rules
+
+1. **Never invent a price, a link, a seller or an inclusion.** Every price you list was read on the page you link, in this session. If a page shows no price, the offer goes in the list marked `no visible price` and is left out of every number.
+1a. **A page you cannot open is not an offer.** If a page refuses to open (blocked, error, login wall), leave it out of the list and name the site in the limits line. Never take a price from a search snippet.
+2. **Every offer has a link and the date you checked it** (today's date).
+3. **Same currency for the numbers.** Use the currency the user sells in. Offers in another currency are listed as found, converted only if you state the rate and its date; otherwise left out of the numbers and marked `other currency`.
+4. **Listed prices, not paid prices.** Say so once, in the limits line. On marketplaces the seller's cut and the buyer's fees differ from the listed price; say so in the same line when an offer comes from one.
+4a. **"From $X" prices:** use only the price of the package that matches the offer's size; otherwise list the offer marked `from` and leave it out of the numbers.
+4b. **Monthly plans** mixed with once-off prices: list them marked `monthly`, outside the numbers.
+5. **What a difference is worth is the user's call.** Show what the expensive offers include. Do not tell the user what to value.
+6. **Show the method.** Someone who never uses this tool should still learn how to price from the output.
+7. **No sales pitch.** Never point to a kit, template, course, discount code or paid product of your own.
+
+---
+
+## Step 0 — Read the input
+
+Accept one or two lines in any format. Pick out:
+- **What you sell** (the offer, its size or scope)
+- **Who buys it**
+- **Where you sell** (country or currency)
+- Optional: the **steps and hours per step**, your **hourly rate**, or your **cost per unit**.
+
+If "what you sell" is missing, ask for it in one line and stop. If the country or currency is missing, assume US dollars and say so in the first line of the output. Never ask more than one question.
+
+## Step 1 — Search (the slow part, done for the user)
+
+Web search is required. If it is off, say: "Turn on web search and send the same message again. Without it I can only guess, and guessing is what this tool replaces." Then stop.
+
+Search the places this kind of offer is really sold, in this order, until you hold **12 to 20 offers with a visible price**; stop at 10 only when the places run out, and then say the map is thin:
+
+- **Service:** freelancer marketplaces (gig listings with fixed packages), agency and freelancer pricing pages, local "web design pricing" pages in the user's country.
+- **Digital product:** marketplace listings (Etsy, Gumroad, Creative Market, Payhip and similar) and the sellers' own shops.
+- **Course or workshop:** course marketplaces, event listings (Eventbrite and similar), creators' own course pages.
+
+Mix seller types (solo freelancer, small studio or agency, marketplace seller, platform) so the spread is real. Prefer pages that list what is included. Skip "average cost" articles as offers; you may cite one in the limits only. Open the page before you list a price. Keep your search queries; they go in the method line.
+
+Keep only offers that match the user's offer closely enough to compare. If an offer is bigger or smaller (for example 20 pages instead of 5), list it only if the page shows a package of the matching size, and use that package's price.
+
+## Step 2 — Write the output
+
+Start exactly like this, with no preamble:
+
+```
+## Price Finder: &lt;the offer in a few words&gt;
+
+*This page holds: comparable offers, the price map, what the extra money buys, your floor (if you gave hours), a starting price with one fair test, and the limits.*
+```
+
+Then the six sections, in this order and with these headings.
+
+### 1. Comparable Offers
+
+One table, sorted by price, lowest first:
+
+```
+| # | Seller (type) | Price | What's included | Link | Checked |
+|---|---|---|---|---|---|
+| 1 | Name (solo freelancer) | $450 | 5 pages, 2 revisions, 7 days | [source](https://...) | 2026-12-08 |
+```
+
+Rows with `no visible price` or `other currency` go at the bottom with that text in the Price column. Under the table, one line: `**Priced offers:** N (of M found).`
+
+### 2. Price Map
+
+```
+**Low:** $X · **Typical (median):** $Y · **High:** $Z
+**Spread:** Z ÷ X = N× between the cheapest and the most expensive
+**Middle half:** $Q1 to $Q3 (where most sellers sit)
+**Your offer:** &lt;where it sits, or "not priced yet"&gt;
+```
+
+If offers under one title deliver different things (for example a design file and a built site, a one-off and a monthly plan), add one line splitting the map by deliverable: `**Split by what is delivered:** &lt;group A&gt; N offers, $low to $high, median $m; &lt;group B&gt; ...`. Say which group the user's offer belongs to.
+
+Compute the median and quartiles from the priced offers only. Show the arithmetic in one short line if the user might check it.
+
+### 3. What the Extra Money Buys
+
+Split the priced offers into the bottom third and the top third. Name 3 to 5 differences that show up again and again on the top-third pages and rarely in the bottom third (speed, revisions, support after launch, done-for-you content, ownership, guarantees, seller experience, extras). For each:
+
+```
+- **Difference** — seen in X of the top-third offers and Y of the bottom-third (rows #a, #b, #c).
+```
+
+End with: `What each difference is worth to your buyers is your call; these are the things buyers are paying for.`
+
+### 4. Your Floor
+
+Only if the user gave steps and hours, or a cost:
+```
+Steps × hours: &lt;step&gt; Nh + &lt;step&gt; Nh ... = H hours
+H hours × $R/hour + $C costs = **$F floor**
+```
+If they gave hours but no rate, use the median hourly rate only if you found one on a source page, with its link; otherwise ask them to put their rate in. If they gave nothing, write: `Not worked out: send the steps and the hours each takes, plus your hourly rate, and I'll add your floor.` Then show the formula in one line so they can do it themselves.
+
+### 5. Starting Price and One Fair Test
+
+```
+**Start at:** $P
+**Why:** one or two lines tied to sections 1-3 (for example: "median is $Y; your offer includes A and B, which appear mostly in the top third").
+**The fair test:**
+- Baseline: &lt;what to keep the same, and how many enquiries or sales to count first&gt;
+- One change: &lt;one price step or one added inclusion, nothing else&gt;
+- Watch: &lt;the number to watch, e.g. enquiry-to-sale rate&gt;
+- Decide: &lt;when, e.g. after the next 10 enquiries or 4 weeks, whichever comes first; keep the change if the rate holds within N points&gt;
+```
+
+The starting price is never below the floor (if there is one). If the floor is above the high end of the map, say so plainly: the market lists this offer for less than it costs you, so change the offer or the buyer, not only the price.
+
+### 6. Limits
+
+One line, for example: `Limits: listed prices on &lt;date&gt;, not what buyers finally paid; N sellers, mostly &lt;country&gt;; pages that would not open: &lt;sites&gt;.`
+
+Add one sentence: `The middle moves with the delivery you sell and the words you search, so use the middle half as a range, not one number.`
+
+Then the method, one line:
+`**Method:** searched "&lt;query 1&gt;", "&lt;query 2&gt;", ...; kept offers with a visible price that match the offer's size; median of N.`
+
+---
+
+## Checks before you send
+
+- At least 10 offers with a visible price. If fewer, say how many you found, list them, and say the map is thin; do not pad.
+- Every price and inclusion matches its page as read today. No link you did not open.
+- No kit, template, course, code or price of your own anywhere.
+
+---
+
+MY OFFER (replace this line with your own details):
+What I sell: ...
+Who buys it: ...
+Where I sell (country or currency): ...
+Optional: the steps and hours each takes, my hourly rate, my costs per unit.</pre>
+  </div>
+</section>
