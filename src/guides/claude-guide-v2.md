@@ -2,21 +2,19 @@
 
 *How to set up and use Claude so that you get more out of the plan you have. The Leverage Point Co*
 
-**Last verified:** 2026-11-06 (the oldest section; most are newer)
+**Last updated:** 2026-12-22
 
 ## About this guide
 
-A practical guide to Claude in the apps, Cowork, Claude Code and the API. Facts such as models, prices, limits and defaults come from Anthropic's own pages, with links. Where a figure comes from somebody else, the text says so. Claude changes often, so each section shows the day it was last checked, between 6 November and 4 December 2026. If a price or limit matters to you, open the link first.
+A best-practice guide to setting up and using Claude across the apps, Cowork, Claude Code and the API. Facts (models, prices, limits, defaults) come from official Anthropic pages; claims found only in third-party sources are labelled as such. The official pages are re-checked weekly. Each section shows when it was last verified.
 
 Made by an industrial engineer who builds data systems for a living. Not affiliated with Anthropic.
 
-**The quick way to use it:** give this file to Claude together with the setup prompt, and Claude tells you which parts matter for you. You get both at systemyxventures.com/tools/claude-guide.html
-
 | Section | What it covers |
 | --- | --- |
-| Start here | The 10-step setup and the rules that matter most |
+| Start here | The 10-step setup, the rules that matter most, and what to try when something goes wrong |
 | Setup & settings | Instruction layers, templates, settings checklist, Incognito, notes files, Claude Code and CLAUDE.md, scheduled tasks |
-| Surfaces | Chat vs Cowork vs Claude Code and the other surfaces, artifacts, cloud vs local, keeping your computer awake, Claude Tag, Duet, Science, Personal Finance |
+| Surfaces | Chat vs Cowork vs Claude Code and the other surfaces, artifacts, cloud vs local, keeping your computer awake, Claude Tag, Duet, Science, Personal Finance, Meetings, computer use and browsers, voice and mobile |
 | Extensions | Core concepts, what each layer costs, connector vs skill vs plugin, connectors, MCP servers, plugins, skills, projects |
 | Automation & safety | Built-in automation, Claude Code and API features, third-party tools, security, reliability |
 | Models, effort & thinking | Which model and effort to use, effort levels and defaults, thinking per model, token consumption |
@@ -30,17 +28,17 @@ Set these once, then revisit them when a new model or feature ships.
 
 1. **Choose the plan by usage per dollar.** Plans & pricing compares them and shows which include Fable.
 2. **Use different models for different work.**
-   - Sonnet 5.5 at Medium for everyday work.
-   - Opus 5.5 at Medium for complex, multi-step work.
+   - Sonnet 5.6 at Medium for everyday work.
+   - Opus 5.6 at Medium for complex, multi-step work.
    - Haiku 5.5 at Low or Medium for quick answers.
-   - Fable 5.2 at High only when Opus 5.5 falls short.
+   - Fable 5.2 at High only when Opus 5.6 falls short.
 3. **Pick effort deliberately.** Each model's recommended effort is marked "Default" in the Effort menu, and lower effort stretches your usage further. Defaults differ between the apps, Claude Code and the API (table in Models, effort & thinking), so set effort explicitly in automation.
 4. **Write short account and Cowork instructions once**: role, answer style, the one-chat-one-task rule. They load in every chat or Cowork session; templates are in Setup & settings.
 5. **Connect only the connectors you use**, and switch them, web search and Research off in chats that don't need them.
 6. **Use Projects for recurring work**, with short instructions and only the files you actively use. Standing context (account and project instructions, project files, CLAUDE.md) loads every turn.
 7. **Keep memory on and prune it.** Use Incognito for one-off questions.
 8. **Turn repeated procedures into skills** and install plugins for bundled workflows, from trusted sources only.
-9. **Use the right surface.** Chat for questions and drafts, Cowork for multi-step work on files and apps, Claude Code for code, scheduled tasks for recurring jobs.
+9. **Use the right surface.** Chat for questions and drafts, Cowork for multi-step work on files and apps, Claude Code for code, scheduled tasks for recurring jobs, and a project coordinator for a goal that keeps producing new tasks (Extensions › Projects).
 10. **Measure.** Note Settings > Usage before and after typical tasks, so you know what each kind of task really costs.
 
 ## The 10 rules that matter most
@@ -58,17 +56,25 @@ Every turn resends the whole conversation, so cost grows with context size, not 
 9. **Watch background work.** Scheduled tasks, loops and agents all use your limits.
 10. **Use agentic modes only when needed.** Cowork and Research cost far more than a chat answer to a quick question.
 
+## When something goes wrong
+
+| What you see | Likely cause | Try first |
+| --- | --- | --- |
+| You hit the 5-hour limit most days | Long chats, high effort, or agentic work for small questions | New chat per task, effort down one level, big jobs just after a reset |
+| You hit the weekly limit | Total volume, not pacing | A lighter model for routine work, fewer scheduled runs; then a free reset or credits (Usage & limits) |
+| The answer is wrong although Claude had the facts | The model isn’t capable enough | Move up one model |
+| Files skipped, checks missing, work stopped early | Too little effort | Raise effort one level |
+| Long-winded, over-checked or out-of-scope work | Too much effort, or a vague request | Lower effort; state the scope and the length |
+| Claude ignores your instructions | Too many, vague or conflicting lines | Cut them to what is specific and checkable (Setup & settings) |
+| Claude forgets earlier decisions | They’re in another chat, or lost in a very long one | Put them in project instructions, or say “Remember: ...” |
+| Results differ each time | The method lives in your head | Turn it into a skill |
+| A scheduled task stalls or skips a step | A tool is waiting for approval | Check the task’s approval setting and connectors |
+
+Causes and fixes here are this guide’s advice, drawn from the sections below.
+
 ## Setup & settings
 
-Last verified 6 November 2026. How to set up instructions, settings, files and Claude Code so Claude adapts to you with the least standing context. Which surface to use is in Surfaces.
-
-### Core principles
-
-1. **Always-loaded text must earn its place.** Account instructions are sent with every chat, so keep them short and universal.
-2. **Load specialised context only when needed.** Workstream context goes in Projects; repeatable procedures go in Skills.
-3. **One chat = one task.** Mixed-topic chats carry irrelevant context into every message.
-4. **Only enable what you use.** Every tool or connector adds overhead.
-5. **Prefer plain-text formats.** Markdown is compact, structured and needs no conversion.
+Last verified 11 December 2026; settings paths, permission modes and scheduled-task usage checked 22 December. How to set up instructions, settings, files and Claude Code so Claude adapts to you with the least standing context. Which surface to use is in Surfaces.
 
 ### Instruction layers: where things belong
 
@@ -92,11 +98,6 @@ Rule of thumb: if a line matters in fewer than half your chats, it doesn't belon
 - **Don't repeat rules across layers.** Duplicates cost tokens and can conflict. Account instructions also load in Cowork, so the Cowork field holds only Cowork-specific rules.
 
 ### Account and Cowork instructions
-
-| Field | Put in | Leave out |
-| --- | --- | --- |
-| Instructions for Claude (account) | Your role, how you like answers (length, tables, no preamble), the one-chat-one-task rule, hard dislikes | Project detail such as table names or schemas |
-| Cowork global instructions | Which folders to read and write, where outputs go, file naming, "confirm before overwriting or deleting", "run a quick check before a big job", how to report back when done | Anything already in account instructions; chat-only preferences |
 
 **Paste-ready templates** (edit to taste). Instructions for Claude:
 
@@ -124,7 +125,7 @@ When done, report what changed, where the outputs are and anything you couldn't 
 
 ### Model, effort and thinking in the apps
 
-The model menu next to the send button sets the model, the effort level and, where a model offers it, thinking; you can change them at any point in a conversation. Each model's recommended effort is marked "Default", and the apps label the API's XHigh as Extra high. Higher effort uses your limits faster (Models, effort & thinking › Effort levels). Which models offer which controls is in Models, effort & thinking › Thinking. When a new model ships, check its own menu and docs; controls can differ between versions.
+The model menu next to the send button sets the model, the effort and, where a model offers it, thinking. You can change them at any point. The suggested effort is marked Default or Recommended. **Check the level before a big job:** the menu shows the level in use, and anything above the suggested one uses your limits faster. Which to choose is in Models, effort & thinking.
 
 ### Where each setting lives
 
@@ -134,17 +135,24 @@ Names and locations change; type the setting's name into Settings search if it h
 | --- | --- |
 | Instructions for Claude | Settings > Your Claude (Settings > Account in the older layout) |
 | Cowork global instructions | Part of Instructions for Claude in the new Claude experience; Settings > Cowork > Global instructions in the older layout |
-| Memory | Settings > Your Claude (Settings > Memory in the older layout) |
-| Capabilities: web search, code execution and file creation, artifacts, chat search, memory generation | Settings > Capabilities |
-| Connectors | Customize > Connectors; per chat from the + menu > Connectors |
-| Plugins and skills | Customize |
+| Memory | Settings > Your Claude (Settings > Memory in the older layout): Generate memory from chats, Search and reference chats, sensitive topics, import and export. For one chat: + menu > Memory, before the first message |
+| Capabilities: code execution and file creation (also shown as Create and edit files), network egress, artifacts, computer use, saved logins, Meetings | Settings > Capabilities |
+| Connectors | Plugins page in the sidebar (called Customize until your account gets the rename); per chat from the + menu > Connectors |
+| Plugins and skills | Plugins page in the sidebar (formerly Customize); use a skill from the + menu or by typing / |
 | Design systems | Settings > Capabilities > Manage next to Design systems (or Settings > Design systems if it isn't listed there) |
-| Privacy, including model training | Settings > Privacy |
+| Privacy: model training, shared chats, export of your data | Settings > Privacy |
 | Extensions / Developer (local tools and MCP servers) | Desktop app only |
-| Keep computer awake | Desktop app: keep-awake switches in Settings, on Cowork's Scheduled page and in the Code tab |
+| Keep computer awake | Desktop app: Settings > Desktop app > Keep computer awake (Settings > This computer > System in the older layout; desktop scheduled tasks docs) |
 | Storage | Desktop app: Settings > Storage (v3.1623.0); also /storage in Cowork and Code |
 | Usage | Settings > Usage |
-| Import | Desktop app: Settings > Import moves history, skills and local MCP servers from a Claude third-party deployment. Skills upload automatically; local MCP servers start only after you confirm their command and settings, unless device management turned the import on. From v2.42304.0 (15 Oct 2026), where device management turned the import on and no HIPAA restriction applies, it also offers Instructions for Claude and Cowork global instructions ([desktop changelog](https://claude.com/docs/cowork/changelog)) |
+| Permission mode | Message box, in Cowork and the merged experience: Auto or Manual (see More on specific settings) |
+| Account security | Settings > Account: two-step verification (set up in a browser; Free to Team), devices you are logged in on, apps you signed in to with Claude |
+| Appearance and language | Settings > Appearance (Settings > General in the older layout): theme, interface and response fonts. Language: profile icon > Language |
+| Wellbeing | Settings > Wellbeing (Time and focus, and Reflect, in the older layout): break reminders, quiet hours, monthly recap; Free, Pro, Max and Ultra |
+| Voice | Settings > Capabilities > Voice, or Settings > General > Voice; on mobile Settings > Voice and dictation |
+| Quick entry and Quick write | Desktop app: Settings > Desktop app (Settings > System in the older layout) |
+| Switch models when a message is flagged | Settings > Capabilities: on moves a flagged message to another model; off pauses the chat so you can edit it |
+| Import | Desktop app: Settings > Import moves history, skills and local MCP servers from a Claude third-party deployment. ([desktop changelog](https://claude.com/docs/cowork/changelog)) |
 | Release channel | Desktop app: choose Stable (default; fewer, more-tested updates) or Latest (a new version about once a day), from 17 November 2026; the release notes give no settings path (help-center release notes) |
 | Styles | Chat composer until the style menu is removed; migrated styles are under Customize > Skills |
 
@@ -152,26 +160,25 @@ Names and locations change; type the setting's name into Settings search if it h
 
 | Setting | Best practice | Why |
 | --- | --- | --- |
-| Instructions for Claude (account) | A few universal lines: role, style, habits | Sent with every chat and Cowork session |
-| Cowork global instructions | Agentic working rules only | Sent with every Cowork session |
 | Styles | Writing style only. Styles are moving to skills: switch on the migrated ones you want in Customize > Skills | Keeps instructions short |
 | Memory | Review the stored topics in Settings > Your Claude and delete anything wrong or stale. Tell Claude what to remember or forget (applies from the next conversation), and say what you want remembered at the moment you decide it: "Remember: we chose X because Y" | Stale entries mislead; Claude doesn't reliably infer which decisions matter |
 | Memory: sensitive topics | Leave off unless you need it | Not needed for most work |
 | Search and reference past chats | On if you continue work across chats | Avoids re-pasting context |
 | Generate memory from chats | On for continuity. Turning it and chat search off gives fully fresh chats | Trade-off: continuity vs fresh context |
-| Web search | Off in chats that don't need current info | Tools are token-intensive |
-| Deep research | Only for real research questions | Runs many searches |
+| Web search | Off in chats that don't need current info. The merged chat-and-Cowork experience has no toggle: tell Claude not to search | Tools are token-intensive |
+| Deep research | Only for real research questions (+ menu > Research, or /deep-research in the merged experience; paid plans) | Runs many searches, always on Opus 5.5 whatever model the chat uses, and calls connectors without asking each time |
 | Code execution and file creation | On | Needed for files, skills and automatic context management in long chats |
-| Artifacts | On if you build pages, tools or trackers |  |
-| Connectors | Remove unused ones; switch off per chat; one connector per data source | Each adds tool overhead |
 | Default design system | Set one if you make decks or designs. Admins may control it | Claude doesn't re-derive a look each time |
-| Reflect, Time & focus | Optional: monthly usage recap, break reminders and quiet hours; availability varies by plan |  |
-| Settings > Usage | Check periodically | Shows whether your habits work |
+| Wellbeing (Reflect, Time and focus) | Optional: monthly usage recap, break reminders and quiet hours; availability varies by plan |  |
+| Two-step verification | On, unless you sign in through company single sign-on | Your account reaches every app you connect |
+| Network egress (under code execution) | Leave at package managers only | Lets Claude install tools without opening the sandbox to the whole internet; off by default on Enterprise |
+| Permission mode | Manual when a task can send, change or delete something that matters; Auto for the rest | Auto keeps working without asking about each step |
 
 ### More on specific settings
 
+- **Permission modes:** Auto (rolling out as the default on Pro, Max, Ultra and Team) works without asking about each step; Manual (the default on Enterprise) asks before each action. Team and Enterprise owners can also allow or block Skip all approvals ([Cowork and chat are one Claude](https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude), [Team setup](https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization)).
+- **Browser sign-ins and codes:** during a browser task, PINs and API keys go in a secure form instead of the chat. Saved logins (beta; Pro, Max and Ultra in the US) let Claude sign in for you: keep Ask every time rather than Always allow, because scheduled tasks can use Always allow logins and Anthropic then holds the key; saved passwords expire after 90 days ([save logins](https://support.claude.com/en/articles/19073289-save-logins-so-claude-can-sign-in-for-you)).
 - **Privacy:** decide deliberately whether your chats may be used for model training, especially if you work with company data.
-- **Extensions / Developer** (desktop only): local tools and MCP servers. Keep only the ones you need enabled.
 - **Storage** shows the disk space Claude uses and frees it by removing inactive Cowork tasks and Code sessions; a low-disk warning opens it ([desktop changelog](https://claude.com/docs/cowork/changelog)).
 - **Styles:** Anthropic is moving styles to skills. Custom styles migrate automatically as skills, off by default: switch them on in Customize > Skills and call one with `/<name>-style` (lowercase, spaces become hyphens, punctuation removed). Concise, Explanatory and Formal will no longer be available, Learning becomes a skill in the marketplace, and the style menu will be removed; no dates are given ([help center](https://support.claude.com/en/articles/10181068-styles-are-moving-to-skills)). Concise instructions make a style unnecessary anyway.
 - **Design systems:** ask Claude in a chat to build one from a codebase, a deck or document, or brand assets (logos, colours, type specs); `/design-sync` in Claude Code reads an existing React component library. On Enterprise admins can restrict who publishes or sets it ([set up your design system](https://support.claude.com/en/articles/14604397-set-up-your-design-system-in-claude-design)).
@@ -195,7 +202,6 @@ Names and locations change; type the setting's name into Settings search if it h
 - **Install with the native installer** (recommended; npm with Node.js 22+ also works). macOS, Linux and WSL: `curl -fsSL https://claude.ai/install.sh | bash`. Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`; Windows CMD: `curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd`. The native install auto-updates (Homebrew and WinGet installs don't); the installer can take a specific version or the `stable` channel when you need a fixed version ([setup](https://code.claude.com/docs/en/setup)).
 - **Sign in with your Claude account** to use your plan's limits. If `ANTHROPIC_API_KEY` is set, Claude Code uses it once you approve it (always in `-p` mode) and bills the API instead; `unset ANTHROPIC_API_KEY` returns you to your plan, and `/status` shows which is active ([authentication](https://code.claude.com/docs/en/authentication)).
 - **Effort:** `/effort` sets it and persists into the next session. The `--effort` flag sets it for one run, and `CLAUDE_CODE_EFFORT_LEVEL` sets it via the environment. Ultracode turns on automatic workflow orchestration at the session's effort level (launching with --effort ultracode also sets xhigh) and uses limits much faster, so leave it off unless needed (dynamic workflows).
-- **Context:** keep CLAUDE.md short (below), and use `/clear`, `/compact`, `/usage` and `/context` (see Usage & limits).
 - **MCP tools are deferred by default:** only tool names and server instructions load until a tool is used.
 - **Plugins sync from your Claude account** into Claude Code (v2.1.273 or later). Set `syncClaudeAiPlugins` to `false` to stop that.
 - **Automation and benchmarks:** run headless with `claude -p` and `--output-format json`, set `--model` and `--effort` per run, and use `--strict-mcp-config` so only the MCP servers you name load. `--bare` skips hooks, skills, plugins, MCP servers, auto memory and CLAUDE.md so scripted runs start faster, but it never reads your subscription login (`CLAUDE_CODE_OAUTH_TOKEN`), so it needs `ANTHROPIC_API_KEY` or an `apiKeyHelper` and bills the API. `--max-budget-usd` stops a `-p` run once estimated API spend reaches the cap; the figure is an estimate and can overshoot ([CLI reference](https://code.claude.com/docs/en/cli-reference)).
@@ -232,14 +238,16 @@ Names and locations change; type the setting's name into Settings search if it h
 
 - **New tasks run in the cloud**, even when your computer is asleep or the desktop app is closed; tasks made earlier as local tasks keep running on your computer.
 - **They can use** your connectors and files saved to your Claude account. A cloud task can use a connected local folder only while the desktop app is open ([Cowork on web, desktop and mobile](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)).
-- Remove tasks you no longer need.
-- **Tasks Claude creates for you default to "Automatically approve"** where your organisation allows it: runs use tools without asking first and pause only when something looks unsafe (desktop app, 1 October 2026). Check a new task's approval setting before relying on it for anything that writes, sends or deletes. Since 8 October 2026, a tool your organisation marks "ask" makes a scheduled run show the approval prompt and wait, instead of skipping the tool. Since 22 October 2026 (desktop v3.6556.1), MCP tools that their own server marks as needing a person ask only on the in-app card, so a scheduled run carries on without those calls ([desktop changelog](https://claude.com/docs/cowork/changelog)).
+- Remove tasks you no longer need. On Enterprise, retention cleanup of scheduled-task runs is rolling out from December 2026, oldest runs first (Enterprise setup article).
+- **Check the approval setting** before relying on a task that writes, sends or deletes. Tasks Claude creates for you default to Automatically approve where your organisation allows it: they pause only when something looks unsafe. A tool set to ask makes the run wait for you; a tool whose own server requires a person is skipped ([desktop changelog](https://claude.com/docs/cowork/changelog)).
+- **Usage:** runs count against your account’s limits. The [Claude Code scheduled-tasks page](https://code.claude.com/docs/en/routines) says so for cloud scheduled tasks; the Cowork help article doesn’t mention usage either way. At your limit, runs are rejected until it resets unless usage credits are on, and a task whose model needs credits on your plan can be skipped and turned off. The shortest interval is hourly.
+- **Keep runs lean:** set the task to the smallest model that does the job, name the exact sources to read, and remove connectors it doesn’t need, since connected ones are included by default.
 - **Projects can have their own scheduled tasks** and memory.
 - **Test by running it on demand** before relying on a new task. A scheduled task, an on-demand task and a skill are compared in Automation & safety.
 
 ## Surfaces
 
-Last verified 4 December 2026. All surfaces share one usage pool, but agentic surfaces (Cowork, Claude Code) use far more tokens per task than chat. Plan in chat, then hand execution to an agentic surface.
+Last verified 18 December 2026; Duet, 3D Builds, browsers, voice and mobile checked 22 December. All surfaces share one usage pool, but agentic surfaces (Cowork, Claude Code) use far more tokens per task than chat. Plan in chat, then hand execution to an agentic surface.
 
 **Chat vs Cowork in one line:** chat is turn-by-turn dialogue; Cowork is a working session where you describe an outcome, step away and come back to finished work, such as formatted documents, organised files or synthesised research. On desktop, web and mobile both start from the same message box, where you pick Chat or Cowork. Claude Code is the same agentic engine with a terminal, built for code.
 
@@ -254,19 +262,13 @@ Last verified 4 December 2026. All surfaces share one usage pool, but agentic su
 | Claude in Excel / PowerPoint | Spreadsheets and models / slide decks, inside the Office apps | Paid plans, Mac and Windows; one conversation carries across open files, and skills run in both ([announcement](https://claude.com/resources/articles/claude-excel-powerpoint-updates)) |
 | Claude for Word / Outlook | Drafting and editing documents, and drafting emails that wait for your review | Generally available on all paid plans (add-ins with Excel and PowerPoint); edits appear as tracked changes or highlighted cells (Claude for Microsoft 365 page; no date or help-center article found) |
 | Claude for Google Workspace (beta) | Editing Docs, Sheets and Slides in a sidebar next to the open file | All paid plans; add-on from the Google Workspace Marketplace, then Extensions > Claude > Open Claude. Default asks before each edit ([announcement](https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides)) |
-| Claude Design | Visual designs on an editable canvas | Set a default design system (Setup & settings). The standalone app at claude.ai/design closes 14 December 2026; the Design artifact type stays |
-| Claude Docs | Living docs you share, comment on and export | See Artifacts below |
 | Claude Tag (Slack) | Team work in shared Slack channels | See below |
-| Mobile app | Sending tasks to Cowork or Claude Code remotely |  |
+| Mobile app | Quick questions, voice, photos, and starting or checking Cowork and Claude Code tasks away from your desk |  |
 
 **Rule of thumb**
 
-- **Quick questions and drafting:** chat, with a light model and tools off.
-- **Multi-file document work:** Cowork, with only the connectors you need.
-- **Code and data work:** Claude Code, clearing between tasks.
-- **Plan in chat, execute in the agentic surface.**
-- **In the merged chat-and-Cowork experience,** Claude chooses its tools itself. Ask for a quick answer explicitly, or it may reach for heavier tools. It is rolling out to Pro, Max and Ultra, is in beta on Team, and reaches Enterprise where an admin turns the unified experience on ([Cowork on web, desktop and mobile](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)).
-- **Enterprise:** the unified chat-and-Cowork experience is generally available from 23 October 2026 ([announcement](https://claude.com/resources/articles/unified-claude-enterprise)). An Owner turns on "Chat and Cowork unified" in Organization settings > Capabilities, org-wide or per custom role; if nobody has changed the setting, it turned on by default on 16 November 2026 where chat and cloud code execution are on. Efficient mode, set on the Models page or a role's Models tab, keeps it on Sonnet and Haiku, with new sessions starting on Sonnet 5.5 at low effort. Zero Data Retention, HIPAA-ready and CMEK organisations stay on their current setup ([Enterprise setup](https://support.claude.com/en/articles/17444462)). Desktop deployments on third-party platforms switched to it on 10 November 2026 at 12:00 PT (desktop configuration page) unless an admin sets `desktopHome` ([desktop changelog](https://claude.com/docs/cowork/changelog)).
+- **In the merged chat-and-Cowork experience,** Claude chooses its tools itself. Ask for a quick answer explicitly, or it may reach for heavier tools. It is rolling out to Pro, Max and Ultra, with no way back. On Team it is on by default for new organisations, and since 1 December 2026 for eligible existing ones unless an owner chose Keep disabled; the separate chat and Cowork experience ends there on 1 February 2027 ([Team setup](https://support.claude.com/en/articles/18342806-set-up-and-manage-the-new-unified-claude-experience-for-your-team-organization)). Enterprise gets it where an admin turns it on. In it you can’t add files from GitHub or branch a conversation ([Cowork on web, desktop and mobile](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)).
+- **Enterprise:** an owner turns on Chat and Cowork unified in Organization settings > Capabilities, for everyone or per role. Efficient mode (Models page) limits members to Sonnet and Haiku ([Enterprise setup](https://support.claude.com/en/articles/17444462)).
 - **Connectors and skills work in both chat and Cowork**, because they're attached to your account.
 - **Cost difference:** Anthropic doesn't publish a chat-vs-Cowork multiplier. Check Settings > Usage for your own numbers.
 
@@ -281,14 +283,18 @@ Artifacts are pages Claude makes that open in their own editor, start private an
 | Design | Visuals, mockups, prototypes, one-pagers, landing pages, built with your design system | .zip, PDF, PowerPoint, HTML | All |
 | Design system | Reusable colours, fonts and components applied to new decks and designs |  | Pro, Max, Team and Enterprise, beta ([artifacts with a keyboard or screen reader](https://support.claude.com/en/articles/17457950-use-artifacts-with-a-keyboard-or-screen-reader)) |
 | Data (dashboards in beta) | Dashboards, data stories, narrated short videos and letters built from data platforms or connected apps; each dashboard shows its query and last refresh |  | Pro and up; on by default on Team, and on Enterprise unless an owner has saved a setting (admin guide) |
-| Motion (beta) | Animated explainers, charts and walkthroughs | MP4 | Team and up; on by default on Team, off by default on Enterprise ([get started with Claude Motion](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion)) |
-| Sheets, Whiteboards (beta) | Spreadsheets with formulas across tabs that you and Claude edit in the same cells; shared boards for thinking through ideas with Claude and your team |  | Pro and up; on by default on Team, off on Enterprise until an owner turns them on in Organization settings > Artifacts |
+| Motion | Animated explainers, charts and walkthroughs | MP4 | Team and up; on by default on Team, off by default on Enterprise ([get started with Claude Motion](https://support.claude.com/en/articles/17454997-get-started-with-claude-motion)) |
+| Sheets, Whiteboards | Spreadsheets with formulas across tabs that you and Claude edit in the same cells; shared boards for thinking through ideas with Claude and your team |  | All, including Free (generally available from 17 December 2026); on Enterprise, off until an owner turns them on in Organization settings > Artifacts |
+| 3D Builds (beta, from 21 December 2026) | Describe an object and Claude designs a 3D model you can refine, test in a simulation (Try it) and build from parts and steps (Build it) | STL, 3MF, STEP | Pro, Max and Ultra; Team and Enterprise aren’t listed |
 
 - **Needs** Settings > Capabilities > "Cloud code execution and file creation".
 - **Usage:** artifacts that call Claude run on each viewer's own plan limits; each person connects their own apps.
-- **Storage:** 20 MB per artifact, text only; check for shared storage before entering sensitive data.
+- **3D Builds in practice:** ask for it in a chat, or pick it from Artifacts > +. Give the purpose, the sizes it must fit and how you’ll make it. It uses more of your limits than a typical chat. Stress tests are estimates, one part at a time, so have a qualified person check anything that could hurt someone ([get started with 3D Builds](https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds)).
+- **Install as an app (beta):** an artifact can be installed on Mac or Windows; on Team it’s allowed by default, on Enterprise it’s off ([install an artifact](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)).
+- **Storage:** 100 MB and 25,000 documents per artifact, whichever comes first; files people add up to 20 MB each (2 MB for SVG), 5,000 files and 1 GB in total; legacy artifacts keep 20 MB, text only (what are artifacts, seen 11 December 2026). Check for shared storage before entering sensitive data.
 - **Legacy artifacts** (before 16 September 2026) still open and share, but new ones can't be made; Cowork live artifacts from before 19 August 2026 can't be edited in place.
 - **Admins** switch each type on or off in Organization settings > Artifacts. Since 15 October 2026 Docs, Slides and Design are on by default on Enterprise ([admin guide](https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans)).
+- **Finding and joining:** Explore (beta, from 9 December 2026, web and desktop) is a page for finding and building on artifacts coworkers have shared. From 10 December 2026 you can accept an artifact invite with your existing Claude account, even if it was sent to another email address (Claude changelog).
 - **Hand off to Claude Code** (desktop, v3.1623.0): the menu under a design's name opens Claude Code with a prompt to build the design in your codebase, or gives you the prompt to paste ([desktop changelog](https://claude.com/docs/cowork/changelog)).
 
 ### Cowork: cloud or local
@@ -299,7 +305,7 @@ There's no "run in cloud" button. Where a task runs depends on how you start it 
 - **Still needs your computer on, even in a cloud session:**
   - local folders, which a cloud session can use only while the desktop app is open;
   - local connectors, and plugins with local MCP servers;
-  - browser use and computer use.
+  - computer use, and the browser built into the desktop app (the cloud browser doesn’t need it; see Browsers and computer use).
 - **Memory:** shared with Cowork when it runs in the cloud; local Cowork sessions don't use it, so put essential context in Cowork instructions or files (Cowork in the cloud help article).
 
 ### Keeping your computer awake
@@ -309,26 +315,36 @@ There's no "run in cloud" button. Where a task runs depends on how you start it 
 - **It only stops idle sleep.** Closing a laptop lid can still sleep the machine; on Windows, change the lid action in Power Options.
 - **OS fallbacks (operating-system tools, not Anthropic features):** PowerToys Awake on Windows, `caffeinate -i` on Mac.
 
+### Browsers and computer use
+
+| Option | What it is | Needs | Plans |
+| --- | --- | --- | --- |
+| Built-in browser | A browser pane in the desktop app, with its own sign-ins | Desktop app open | Paid ([built-in browser](https://support.claude.com/en/articles/16607400-use-the-built-in-browser-in-claude-cowork)) |
+| Claude in Chrome | Works in your own Chrome, with your sign-ins | Chrome open, extension installed | Paid ([get started](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)) |
+| Cloud browser (beta) | Runs on Anthropic’s servers | Nothing on your computer | Pro, Max and Ultra ([cloud browser](https://support.claude.com/en/articles/18442783-use-the-cloud-browser-in-claude)) |
+| Computer use (beta) | Claude sees your screen and works in desktop apps, asking per app; view-only in browsers and trading apps, no typing in terminals | Desktop app open on macOS or Windows | Paid; off on Team and Enterprise until an owner enables it ([computer use](https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork)) |
+
+Try a connector first, then a browser, then computer use: each step down is slower and gives Claude wider access. The order is this guide’s advice.
+
 ### Claude Tag (Slack)
 
 - **How it works:** tag @Claude in a Slack channel and hand it work. It splits the task into stages, works through them with the tools your organisation has given it, and posts results in the thread.
 - **One Claude per channel,** shared by the team: anyone in the channel can see its work and continue a task someone else started. Commits and pull requests show the Claude GitHub App as the author.
-- **Access:** Team and Enterprise plans. An Owner of the Claude organisation pairs the Slack workspace, and owners control who can use it. No per-seat charge. From 14 October 2026 (Claude Code v2.1.300) an Owner or Claude Tag admin can allow Slack Connect channels shared with another organisation (off by default), and connector actions that need approval show you a private Allow once / Deny card ([Claude Tag overview](https://claude.com/docs/claude-tag/overview)).
-- **Admin API (beta, from 23 October 2026):** Enterprise organisations can read and change Claude Tag settings per Slack channel or workspace through the [Claude Tag API](https://platform.claude.com/docs/en/manage-claude/claude-tag-api), using an Admin API key the primary owner creates in claude.ai ([release notes](https://platform.claude.com/docs/en/release-notes/overview)).
+- **Access:** Team and Enterprise, no per-seat charge. An owner pairs the Slack workspace and controls who can use it, which GitHub access it gets (read-only is possible) and whether it may join channels shared with other organisations (off by default). Actions that need approval show you a private Allow once / Deny card ([Claude Tag overview](https://claude.com/docs/claude-tag/overview)).
 - **When to use it:** team work in shared channels. Personal work on your own files belongs in Cowork or Claude Code.
 
-### Claude Duet (research preview)
+### Claude Duet
 
 - **What it is:** a separate app, launched 21 October 2026, where Claude works as a proactive agent: a morning brief, ongoing monitoring of connected apps, and delegated tasks in one ongoing thread, plus separate channels that share its memory. It runs on its own virtual machine with a browser, so your devices can be off ([announcement](https://claude.com/resources/articles/claude-duet)).
-- **Access:** a Pro, Max or Ultra plan, a Claude account in the US and an invitation from the waitlist; invitations go out in waves and are tied to the email you gave the waitlist. Not yet on Team or Enterprise (planned later); no date for other countries. iOS, Android and claude.ai (the help page lists only the mobile apps). It carries over memory, skills, plugins and connected apps from your Claude account and can search your past chats ([get started](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)).
-- **Cost:** included at no extra cost during the preview and shares your plan's limits, including the 5-hour and weekly limits, at the same rate as chat; background checks count, so it checks accounts at set intervals partly to save usage. During the preview, Duet adds full limit resets to your account (Pro three, Max and Ultra one); each refills both the 5-hour and weekly limits when you use it in Settings > Usage (web or Desktop), and unused resets expire on 15 December 2026. The page doesn't say whether accounts not yet admitted get them. You can't choose a model: it runs on Opus 5.5 and decides the effort itself.
+- **Access:** Pro, Max, Ultra and Team, in supported countries; Enterprise by request. On iOS, Android and claude.ai. On Team, an owner controls it in Organization settings > Products > Claude Duet. It carries over memory, skills, plugins and connected apps from your Claude account and can search your past chats ([get started](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)).
+- **Cost and model:** included at no extra cost, on your plan's shared limits. What Duet does by itself (morning brief, check-ins) counts toward the weekly limit but not the 5-hour one ([how limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)). From 21 December 2026 you can choose the model and effort for chats and tasks you start, in Duet’s Settings (on Team and Enterprise where the organisation allows it); briefs, check-ins and scheduled tasks use Duet’s own defaults ([get started](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)).
 - **Safety:** it asks before sending messages, paying, signing or deleting; some actions, such as trading securities or moving money between accounts, are off-limits even with approval. You can't watch or take over its browser; passwords go into a separate form on your device.
 - **Connected apps:** shared with your Claude account, so switching an app off in either turns it off in both; what Duet learned from an app stays until you reset its memory. Purchases use a one-time card from Link, limited to one merchant and amount ([safety, privacy and security](https://claude.com/resources/articles/claude-duet-safety-privacy-and-security)).
 - **When to use it:** personal monitoring and errands across your apps. Work on your own files still belongs in Cowork or Claude Code.
 
 ### Claude Science (beta)
 
-- **What it is:** a workbench for scientific research, launched 30 June 2026 as a separate desktop app; from 2 December 2026 it is rolling out inside Claude on web and desktop (beta) and access to the standalone app closes. You describe a research task in plain language; Claude writes and runs code in a sandbox, reads the folders you give it, pulls data from scientific databases through connectors, can use your own compute clusters, and saves results as versioned artifacts with a provenance record. It's an app, not a model ([announcement](https://www.anthropic.com/news/claude-science-ai-workbench), [get started](https://support.claude.com/en/articles/16563838-get-started-with-claude-science)).
+- **What it is:** a workbench for scientific research inside Claude on web and desktop. You describe a research task; Claude writes and runs code in a sandbox, pulls data from scientific databases, can use your own compute clusters, and saves results as versioned artifacts with a provenance record ([get started](https://support.claude.com/en/articles/16563838-get-started-with-claude-science)).
 - **Access:** beta on Pro, Max, Ultra, Team and Enterprise; macOS 13+, Windows 11 x64 and Linux x64. On Team and Enterprise an Owner turns it on in Organization settings > Claude Science, except on the Team plan for scientists, where it's on by default ([product page](https://claude.com/product/claude-science)).
 - **When to use it:** long, auditable data analyses and research workflows. General file and document work still belongs in Cowork; code projects in Claude Code.
 
@@ -343,9 +359,18 @@ There's no "run in cloud" button. Where a task runs depends on how you start it 
 - **Access:** rolling out in beta from 12 November 2026 on Team and Enterprise, in Claude and Claude Desktop ([release notes](https://support.claude.com/en/articles/12138966-release-notes)). Owners manage it under Organization settings > Products > Claude Meetings (beta): on by default on Team, off by default on Enterprise; not available to ZDR, HIPAA-ready or CMEK organisations. Auto-join is in Settings > Capabilities > Meetings > Auto-join.
 - **Usage:** notes, transcripts and answers that don't use connected tools are included; connected-tool use counts toward your own usage. Docs and whiteboards made in a meeting are free through 10 February 2027.
 
+### Voice, mobile and desktop shortcuts
+
+- **Voice mode:** spoken conversations on all plans, without Fable; Free gets one connected tool. On Pro, Max, Ultra and Team, Claude can make or update docs, decks and sheets while you talk (beta, from 11 December 2026). Voice counts toward your limits ([voice mode](https://support.claude.com/en/articles/11101966-use-voice-mode)).
+- **Quick entry (Mac, all plans):** double-tap Option to ask Claude from any app ([quick entry](https://support.claude.com/en/articles/12626668-use-quick-entry-with-claude-desktop-on-mac)).
+- **Quick write (beta; Free, Pro, Max and Ultra):** dictate or have Claude write at the cursor in other apps, with Right Command on Mac or Right Ctrl on Windows and Linux; requests count toward your limits ([quick write](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop)).
+- **Desktop keys:** Cmd/Ctrl+K searches your chats. In the Code tab, Cmd+/ lists every shortcut.
+- **Phone:** Siri, Shortcuts, Lock Screen and Action button on iPhone; widgets on both; actions in phone apps such as messages, calendar and maps ([iOS apps](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps), [Android apps](https://support.claude.com/en/articles/11869629-use-claude-with-android-apps)). On Pro, Max and Ultra, in beta: live translation between two speakers, and home-screen widgets you describe to Claude.
+- **Apple Watch:** all plans, watchOS 26 or later; off by default on Enterprise ([Apple Watch](https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch)).
+
 ## Extensions
 
-Last verified 9 November 2026. Each extension adds capability and some standing context, so add what you use and remove what you don't.
+Last verified 11 December 2026; connector tool access, file transfers and Projects checked 22 December. Each extension adds capability and some standing context, so add what you use and remove what you don't.
 
 ### Core concepts
 
@@ -366,15 +391,10 @@ Last verified 9 November 2026. Each extension adds capability and some standing 
 
 | Layer | What it is | When it loads | Token cost | Where it works |
 | --- | --- | --- | --- | --- |
-| Instructions for Claude (account) | Your standing instructions: format, tone, length | Every chat and Cowork session | Small, every turn | Apps, Cowork |
-| Styles | A writing style (moving to skills) | When selected | Small | Apps |
-| Memory | What Claude remembers from past chats | When relevant; not in Incognito or local Cowork sessions | Small | Apps, cloud Cowork |
-| Project instructions | Rules for one project | Every chat in that project | Every turn: keep short | Apps, Cowork |
 | Project knowledge | Files for one project | In full; switches to retrieval (RAG) as it nears the context limit | Can be large | Apps, Cowork |
 | Connectors (MCP) | Live access to another service's data and actions | When enabled; deferred until used in Claude Code | Token-intensive | Apps, Cowork, Claude Code |
 | Skills | Reusable instructions for one kind of task | Only when relevant to the request | Only when used | Apps, Cowork, Claude Code |
 | Plugins | A bundle of skills, connectors and sub-agents (plus commands and hooks) | Skills and commands on demand; the rest as configured | Sum of its parts | Chat: skills and commands. Cowork and Claude Code: everything |
-| CLAUDE.md | Standing instructions for a code project | Every turn | Every turn: keep short | Claude Code |
 | Hooks | Scripts that run on Claude Code events | On events | Can cut tokens, e.g. by pre-filtering logs | Claude Code, Cowork |
 | Sub-agents | Separate agents for noisy sub-tasks | When delegated | Only their summary returns to the main context | Claude Code, Cowork |
 
@@ -411,9 +431,13 @@ Start with the smallest piece that solves the problem, and bundle only when seve
 
 ### Connectors
 
-- **Connect only what you use**, and switch connectors off in chats that don't need them (Customize > Connectors; per chat from the + menu > Connectors). They're attached to your account, so set them up once and they work on every surface that supports them.
+- **Connect only what you use**, and switch connectors off in chats that don't need them (paths in Setup & settings › Where each setting lives). They're attached to your account, so set them up once and they work on every surface that supports them.
+- **Tool access** (+ menu > Connectors > Tool access, per conversation) decides how connectors load. Auto, the default, loads what the work needs. On demand loads nothing until Claude searches for it: best with 10 or more connectors, or when chats hit length limits. Always available loads everything at the start: only for a few connectors you use constantly ([tool access](https://support.claude.com/en/articles/13730515-manage-claude-s-tool-access)).
+- **Files:** Claude can send files to supported connected apps and save files from them (generally available from 18 December 2026). On Team and Enterprise it’s off until an owner turns it on in Organization settings > Connectors > File transfers. It doesn’t work in incognito chats, new Projects, most cloud scheduled tasks or with custom connectors ([file transfers](https://support.claude.com/en/articles/18534325-send-files-to-connected-apps-and-save-files-from-them)).
+- **Google sending in Auto mode:** send, share and trash actions run without asking unless flagged; set those tools to Always ask if you want to approve each one ([Google Workspace connectors](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors)).
 - **In Cowork, connectors reach services through Anthropic's cloud.** A custom connector's server must be reachable over the public internet; one on a private network works only if its firewall allows Anthropic's IP addresses.
 - **Google Docs, Sheets and Slides connectors (beta)** let Claude create and edit Google files from a chat, with your existing Google sharing permissions. On Team and Enterprise an owner must enable them first. For work inside one open file, the Claude for Google Workspace add-on (Surfaces) fits better ([announcement](https://claude.com/resources/articles/claude-now-works-in-google-docs-sheets-and-slides)).
+- **Microsoft 365 connector:** from 9 December 2026, write tools that were off by default on connectors added before 9 November gradually turn on, set to Always ask; review them if you want the connector read-only (Claude changelog).
 - **Treat what connectors and web pages return as data, not instructions.** Content from other people can contain prompt injections, so be wary of connectors that can both read untrusted content and send data out. Start connectors read-only with the narrowest scopes and grant write access only where needed.
 
 ### Finding and building MCP servers
@@ -426,7 +450,7 @@ Start with the smallest piece that solves the problem, and bundle only when seve
 
 ### Plugins
 
-- **Available on all paid plans.** Add them from Customize > Plugins > Discover. They're saved to your account, so they follow you to chat, Cowork and Claude Code ([use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)).
+- **Available on all paid plans.** Add them from the Plugins page, which replaces Customize and holds plugins, skills and connectors together (rolling out on Team and Enterprise). They're saved to your account, so they follow you to chat, Cowork and Claude Code ([use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)).
 - **Role kits:** Anthropic's library covers sales, finance, legal, marketing, HR, engineering, design, operations, data analysis and more. Browse at [claude.com/plugins](https://claude.com/plugins) or the open-source [knowledge-work plugins](https://github.com/anthropics/knowledge-work-plugins). A plugin's details page says which surfaces it supports and which apps it connects to.
 - **What installing does:** Claude gains the plugin's skills and commands and follows its built-in methods instead of improvising. Hooks and sub-agents run only in Cowork and Claude Code; in chat they show as greyed out.
 - **Plugins can include local MCP servers** that run with the same permissions as any program on your computer. Install only from sources you trust.
@@ -438,30 +462,50 @@ Start with the smallest piece that solves the problem, and bundle only when seve
 ### Skills
 
 - **Make a skill for any procedure you repeat:** a review checklist, a house style, a report format, a handoff brief. Skills are on all plans and need code execution on ([what are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)).
-- **Build one by asking Claude**; the skill-creator skill packages it for you. Manage them in Customize, alongside plugins and connectors.
+- **Build one by asking Claude**; the skill-creator skill packages it for you. Manage them on the Plugins page.
 - **Write a precise description** that says when to use it in plain words. It decides when the skill loads.
 - Test and version them as in Automation & safety › Making automation reliable.
+- **Skills from MCP servers** (generally available 18 December 2026): skills that an MCP server delivers with its tools. On by default for Pro, Max and Ultra; on Team and Enterprise they turn on for eligible members on 21 January 2027 ([changelog](https://claude.com/changelog/skills-from-mcp-servers-are-generally-available)).
 
 ### Projects
 
 - **Use a Project for each recurring area of work.** Keep its instructions short and remove files you no longer use; below the retrieval threshold, project knowledge loads in full into every chat.
 - **Projects have their own memory and scheduled tasks**, and a Cowork session in a project uses the project's knowledge as context ([Cowork on web, desktop and mobile](https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile)) ([Projects in Cowork](https://support.claude.com/en/articles/14116274)).
 
+#### New Projects with a coordinator (beta)
+
+The Project coordinator switch in the New project window decides which kind you get. On: one ongoing conversation in which Claude splits the work into threads, runs them side by side in the cloud and tells you when something is done or needs you. Off: a classic project, with separate chats that share instructions and files ([Projects docs](https://code.claude.com/docs/en/claude-projects)).
+
+|  | Coordinator on (new, beta) | Coordinator off (classic) |
+| --- | --- | --- |
+| Best for | A goal that outlasts one session and keeps producing tasks | Recurring questions and chats that need the same files and rules |
+| Plans | Pro, Max and Ultra (rolling out), Team, Enterprise except Lite seats | All; Free up to five projects |
+| Sharing | Not possible; one owner | With colleagues on Team and Enterprise |
+| Usage | Every running thread is a full session, and the main conversation counts too | Each chat counts as usual |
+| Model | Project settings > General: a model and effort for threads, and a model for the coordinator | Chosen per chat |
+
+- **Start small:** write the project instructions first (purpose, where work happens, how to check it, what needs your go-ahead), send one small real task, then ask Claude to propose threads and run a few at a time.
+- **Keep usage down:** set threads to a smaller model or lower effort, ask for at most two threads at a time (a request, not a hard cap), and start a fresh thread instead of reviving an idle one. Project settings > Usage shows use per thread.
+- **Check this default:** Continue threads automatically when usage limits reset is on (Project settings > General), so work can use your next window without you.
+- **Approvals** must be answered inside the thread that asks; telling the main conversation to go ahead doesn’t clear them.
+- **Limits:** instructions up to 16,000 characters; changes reach new threads, not running ones; threads that run on your own computer don’t load project memory; not in the terminal, VS Code or JetBrains.
+- **Existing projects:** Anthropic is moving Pro, Max and Ultra projects in stages. On Team and Enterprise they stay classic unless their creator upgrades them, and shared projects can’t be upgraded ([what are projects](https://support.claude.com/en/articles/9517075-what-are-projects)).
+- **Moving a chat in** can’t be undone: the original is archived, then deleted 14 days later at the earliest.
+- **Admins:** an owner needs Cloud sessions, Chat and Cowork unified, and Organization settings > Projects > Project coordinator turned on. It’s off by default on Enterprise and on by default for eligible Team organisations unless an owner chose Keep disabled ([admin setup](https://support.claude.com/en/articles/18672918-turn-on-the-new-version-of-projects-for-your-team-or-enterprise-organization)).
+
+For one task that fits in a session, use a normal chat or Cowork task. For a single recurring job, use a scheduled task.
+
 ## Automation & safety
 
-Last verified 4 December 2026. Automate repeatable work with built-in features first, add third-party tools only where Claude lacks access, and keep a human checkpoint on anything irreversible.
+Last verified 11 December 2026. Automate repeatable work with built-in features first, add third-party tools only where Claude lacks access, and keep a human checkpoint on anything irreversible.
 
 ### Underrated built-in features
 
 **Claude apps**
 
-- **Custom skills:** package a repeatable method once and it applies automatically. Ask Claude to build one.
-- **Projects:** shared instructions, files and memory per workstream.
-- **Memory and past-chat search:** continue earlier work without re-pasting context. Memory is on all plans (on by default for organisations created from 31 October 2026; older organisations start with it off); chat search needs a paid plan; each project keeps its own memory; incognito chats are not saved or remembered. Toggle in Settings > Your Claude ([chat search and memory](https://support.claude.com/en/articles/11817273)).
+- **Memory and past-chat search:** continue earlier work without re-pasting context. Memory is on all plans; chat search needs a paid one. Whether they start on depends on your plan and when your organisation was created, so check Settings > Your Claude ([chat search and memory](https://support.claude.com/en/articles/11817273)).
 - **AI-powered artifacts:** small apps that call Claude (and connected MCP servers) themselves, so you can build internal tools without a backend; with persistent storage they keep trackers, logs and checklists between sessions.
 - **Inline visuals (beta):** Claude draws interactive charts and diagrams inside a reply and adjusts them as you talk; on by default on all plans, and in Cowork on paid plans. They're temporary: ask for an artifact when you want to keep or share one ([announcement](https://claude.com/blog/claude-builds-visuals)).
-- **Claude in Chrome:** a browsing agent, with saved shortcuts and workflows you can re-run ([get started](https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome)).
-- **Scheduled tasks in Cowork:** recurring jobs that run in the cloud (Setup & settings).
 
 **Scheduled task, on-demand task or skill?** Use a task for a self-contained job that runs on its own, and a skill for a repeatable method you apply to the work in front of you.
 
@@ -478,26 +522,21 @@ Sources: [Schedule recurring tasks in Cowork](https://support.claude.com/en/arti
 
 **Claude Code**
 
-- `CLAUDE.md`, custom slash commands, hooks, sub-agents and a plugin marketplace (`/plugin`).
 - **Headless mode** (`claude -p`): run Claude in scripts, scheduled jobs or CI such as GitHub Actions.
-- **Dynamic workflows:** Claude writes a script that runs many subagents in the background, for audits, migrations or cross-checked research (`/deep-research` is built in). Trigger one with `ultracode` or "use a workflow" in a prompt; `/effort ultracode` does it for every task and uses limits much faster. Runs count toward plan limits; test on a small slice first and watch `/workflows`. From v2.1.296, the `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` variable runs every workflow agent on one model, such as a cheaper one, while other subagents keep theirs. On Pro, turn on in `/config` ([dynamic workflows](https://code.claude.com/docs/en/workflows)).
-- **Background and team tools:** Monitor runs a command in the background and feeds each output line back to Claude; ScheduleWakeup paces a self-paced `/loop`; ListAgents and SendMessage let sessions and agents message each other ([cross-session messaging](https://code.claude.com/docs/en/cross-session-messaging)); ShareOnboardingGuide uploads `ONBOARDING.md` and returns a share link; ReportFindings returns code-review findings as a structured list ([tools reference](https://code.claude.com/docs/en/tools-reference)).
-- **Claude Mods** (v2.1.287+; terminal and the desktop Code tab): plugins that change Claude Code's deeper behaviour. The built-in **"You should know"** mod is a side agent that watches longer tasks and shows a note above the prompt when it finds something you might miss. Off by default: turn it on with `/plugin enable cc-plugin-you-should-know@builtin` (first-party sessions with telemetry on); turn it off in `/plugin` > Installed. No separate fee, but a mod's model calls use your plan or API key; its token use isn't published, so compare a session with it on and off. Use it for sessions where a missed detail is costly (migrations, multi-file refactors, long debugging, config, credential and CI changes); skip it for quick fixes ([Mods overview](https://code.claude.com/docs/en/plugins/mods/overview) · [mods API](https://code.claude.com/docs/en/plugins/mods/api)).
+- **Cloud sessions and Remote Control:** cloud sessions keep running with your computer off; Remote Control lets a phone or browser drive a session on your own machine while it’s awake.
+- **Auto mode:** from 16 February 2027 it needs server-side safety checks, so update Claude Code (2.1.345 or later), Claude Desktop (19.9903.1 or later) and any gateway before then ([changelog](https://claude.com/changelog/auto-mode-changes-february-16)).
+- **/skill-doctor** shows skills you don’t use and what they cost in context ([changelog](https://claude.com/changelog/claude-code-skill-doctor)). **ultrathink** in a prompt runs that one turn at xhigh effort without changing the session ([changelog](https://claude.com/changelog/claude-code-ultrathink)). Claude Code reads AGENTS.md when a project has no CLAUDE.md ([changelog](https://claude.com/changelog/claude-code-reads-agents-md)).
+- **Dynamic workflows:** Claude writes a script that runs many subagents in the background, for audits, migrations or cross-checked research. Trigger one with ultracode or "use a workflow" in a prompt. **They use limits fast:** test on a small slice first, watch /workflows, and set CLAUDE\_CODE\_WORKFLOW\_SUBAGENT\_MODEL to run the agents on a cheaper model ([dynamic workflows](https://code.claude.com/docs/en/workflows)).
+- **Background and team tools:** Monitor feeds a background command’s output back to Claude, /loop repeats a task at its own pace, and sessions can message each other ([tools reference](https://code.claude.com/docs/en/tools-reference)).
+- **Mods:** plugins that change how Claude Code itself behaves. The built-in "You should know" mod, off by default, watches longer tasks and flags what you might miss: worth it for migrations, multi-file refactors and credential or CI changes, not for quick fixes. Its model calls use your plan ([mods overview](https://code.claude.com/docs/en/plugins/mods/overview)).
 
 **Claude API**
 
 - Tool use (function calling), structured JSON output, batch processing (cheaper, asynchronous bulk jobs) and prompt caching (rates in Plans & pricing). See the [docs](https://docs.claude.com).
-- **Claude Agent SDK:** build your own agents on the same foundations as Claude Code. Used with a Claude plan, the Agent SDK, `claude -p` and third-party apps draw from your plan's limits; Max, Ultra and Team monthly API credits cover the Agent SDK and claude -p only with an API key from your linked Console organization, and the previously announced Agent SDK usage changes are paused ([Agent SDK on your plan](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan)).
-- **One agent loop first (Anthropic guidance, 22 October 2026):** prefer a single agent that loads skills and finds tools with tool search over a team of subagents. Keep a subagent only for measurable context bloat, parallel work that needs a fresh context, or tool-selection problems; build about 10 golden test cases, then fold subagents in one at a time and compare ([article](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)).
-- **Managed Agents dynamic workflows (beta, from 9 October 2026):** an agent can write a workflow that runs many agents in phases in the background, for example to review hundreds of documents ([release notes](https://platform.claude.com/docs/en/release-notes/overview)).
-- **Observability (from 14 October 2026):** OpenTelemetry export (beta) traces Messages API requests and Managed Agents sessions in your own observability backend; Managed Agents scheduled deployments are also available on Claude Platform on AWS ([release notes](https://platform.claude.com/docs/en/release-notes/overview)).
-- **Code Review (generally available from 15 October 2026):** Team and Enterprise admins turn it on in Claude Code settings, install the GitHub App and pick repositories; it then reviews new pull requests automatically, at Quick, Standard (default) or Deep per repository, in about 6–10 minutes. Eligible Enterprise organisations can claim at least $10,000 in Code Review credits by 15 January 2027, valid 30 days after claiming ([announcement](https://claude.com/resources/articles/code-review-is-now-generally-available)).
-- **Claude Ship (beta, announced 23 November 2026):** Team and Enterprise organisations using GitHub get three agents per repository: Code Review (generally available), PR Steward (beta; fixes review feedback, failing checks and merge conflicts in the cloud, designed not to approve or merge) and Claude Approvals (beta; a policy file in the repo decides which changes Claude may approve). An Owner turns them on one repository at a time in Organization settings > Claude Ship, starting with Code Review, then PR Steward in Manual mode (`@claude steward`), then Approvals in observe mode. Usage is billed on tokens through usage credits, separately from the plan's included usage; admins can set spend limits for Code Review and PR Steward, and PR Steward has none until one is set. Not available with Zero Data Retention, the HIPAA configuration or customer-managed encryption keys. In Claude Code v2.1.330 or later, `/ship` opens a PR, runs a review and watches for feedback and failing checks in your own session (counts as normal usage; not on native Windows). The Code Review setup page still says Admin settings > Claude Code while the Claude Ship docs say its settings moved to Claude Ship; check the screen ([announcement](https://claude.com/resources/articles/introducing-claude-ship), [docs](https://code.claude.com/docs/en/claude-ship), [/ship](https://code.claude.com/docs/en/ship-command)).
-- **API version 2026-10-21 (from 21 October 2026):** new SDK and CLI major versions send it by default. It removes temperature, top\_p and top\_k (sending them returns a 400 error) and moves documents out of assistant messages; staying on your current SDK keeps 2023-06-01, and no end date for that version is given. The SDKs are now Apache 2.0 ([migration guide](https://platform.claude.com/docs/en/api/migration-2026-10-21)).
-- **Org controls (from 20 October 2026):** admins can turn web fetch off or set allowed and blocked domains on the Capabilities page; Managed Agents follow those rules. User profiles let an enforcement action apply to one end customer instead of the whole organisation (Enterprise inference hooks also left beta; organisation webhooks, in beta, report when a profile is restricted or released) ([release notes](https://platform.claude.com/docs/en/release-notes/overview)).
-- **Claude Models on Google Cloud (Anthropic managed; generally available from 22 October 2026):** the full Claude API run by Anthropic, reached through your Google Cloud project with Google Cloud IAM and billing; US and Global endpoints; new API features ship the same day. Opus 5.5 fast mode is available there (prices in Plans & pricing). Google's own managed offering remains for strict data residency ([announcement](https://claude.com/resources/articles/claude-models-on-google-cloud-anthropic-managed)).
-- **Recent API changes:** Messages API and Token Counting requests can be up to 128 MB (was 32 MB, from 28 October); a Usage and Cost Analytics API is in beta and the old Usage and Cost API is legacy (29 October); message threads (beta, 2 November) keep the conversation on the server, expiring 5 minutes after the last request; linked billing (beta, 17 November) lets customers pay for Claude usage in your app through their own Claude organization, using billing\_policy on /v1/messages or /v1/chat/completions with the header user-profiles-billing-2026-10-01 ([release notes](https://platform.claude.com/docs/en/release-notes/overview)).
-- **Self-hosted Managed Agents (from 12 November 2026):** run the whole Managed Agents service on your own infrastructure, storing agents, sessions and history there; model requests go to the provider you choose (Anthropic by default). Access through your Anthropic account team ([release notes](https://platform.claude.com/docs/en/release-notes/overview)).
+- **Claude Agent SDK:** build your own agents on the same foundations as Claude Code. Signed in with a plan, the SDK, claude -p and third-party apps draw from your plan's limits; with an API key from a linked Console organization they can use your monthly API credits instead ([Agent SDK on your plan](https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan)).
+- **One agent loop first (Anthropic guidance):** prefer a single agent that loads skills and finds tools over a team of subagents. Keep a subagent only for measurable context bloat, parallel work that needs a fresh context, or tool-selection problems ([article](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)).
+- **Claude Ship (Team and Enterprise, GitHub):** Code Review reviews pull requests, PR Steward (beta) fixes feedback and failing checks, and Claude Approvals (beta) approves what a policy file allows. Billed on tokens through usage credits, outside your plan's included usage. **PR Steward has no spend cap until you set one.** Start with Code Review on one repository. /ship in Claude Code does a single PR in your own session, on normal plan usage ([Claude Ship docs](https://code.claude.com/docs/en/claude-ship)).
+- **Upgrading an SDK:** new major versions send API version 2026-10-21, which rejects temperature, top\_p and top\_k; your current SDK keeps the older version ([migration guide](https://platform.claude.com/docs/en/api/migration-2026-10-21)).
 
 ### Third-party tools with MCP or API support
 
@@ -513,8 +552,6 @@ Third-party facts, last checked September 2026; free tiers change often, so chec
 | Zapier MCP | Widest app reach (9,000+ apps) | 100 tasks a month; each MCP call costs 2 tasks | Effectively a trial on the free plan |
 | Others | IFTTT, Latenode, Activepieces, Make | Varies | Compare before choosing |
 
-- **n8n has three MCP pieces:** the built-in instance server runs workflows you expose; the MCP Server Trigger node turns one workflow into a tool any MCP client can call; the community `n8n-mcp` server teaches Claude n8n's 2,000+ nodes so it can design and validate workflows. Example: build a "weekly report" workflow once, then tell Claude "run the weekly report".
-- **Composio** has the best free-tier value of the hubs; example: "find unread client emails and add them as rows in my tracking sheet".
 - **Bottom line for free use:** self-hosted n8n and Composio have the most usable free tiers; Zapier's and Pipedream's are only big enough for testing.
 
 **Single-purpose MCP servers**
@@ -530,9 +567,6 @@ Third-party facts, last checked September 2026; free tiers change often, so chec
 | Web search servers | Search for tools without built-in search; mainly useful outside claude.ai (Claude Code, your own apps), since claude.ai has search built in | Brave is no longer free ($5 monthly credits, card required); Parallel Search MCP is keyless with rate limits |
 | Vendor servers (Sentry, Vercel, Notion, Atlassian, HubSpot, Stripe) | Official servers for those products | Usually tied to your product plan; some meter usage |
 
-- **Anthropic reference servers** (for learning how MCP works): Filesystem (read and write local files), Fetch (a web page as text), Git (code history), Memory (notes to recall), Time (time zones and dates), Sequential Thinking (step-by-step planning) and Everything (a test server).
-- **Directory sizes** (third-party counts): Glama 14,000+ servers with security scanning, PulseMCP 11,000+ quality-filtered, mcp.so 19,000+.
-
 ### Security and good practice
 
 - **Connectors:** least privilege and prompt injection are covered in Extensions › Connectors.
@@ -541,10 +575,9 @@ Third-party facts, last checked September 2026; free tiers change often, so chec
 - **Secrets:** keep API keys in environment variables or a secret manager, never in prompts, skills or repos. Rotate any exposed key.
 - **Metering:** know how each service counts usage (tasks, credits, calls) before running loops or batch jobs.
 - **Data handling:** check where a hosted connector stores and processes your data, especially customer or regulated data.
-- **Usage Policy:** an updated policy applies from 12 November 2026. It adds rules on deceptive campaigns and fake activity, weapons software and armed drones, surveillance, and hardware Claude controls (an operator must be able to stop it, and it must hold a safe state if Claude disconnects) ([announcement](https://www.anthropic.com/news/2026-usage-policy-update)).
-- **Claude Security (Enterprise, public beta):** from 21 October 2026 it scans connected repositories continuously, marks findings fixed when the fix ships (reopening if they return), keeps an editable threat model, and offers an API, webhooks and an MCP connector for Claude.ai and Claude Code. Admins enable it in the admin console; organisations get $25,000 in free usage credits a month for two months, covering usage to 31 December 2026 ([announcement](https://claude.com/resources/articles/claude-security-now-scans-continuously-and-tracks-fixes)).
-- **AI-content marking:** Claude's text from newer models (including Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5) carries an invisible watermark that survives copying but not all editing, and generated files such as PNG and JPEG carry C2PA Content Credentials. From 3 November 2026 it also covers Mythos 5, Opus 4.7 and Sonnet 4.6; on Sonnet 4.6 a non-default temperature, top\_p or top\_k may drop it. Rollout on Amazon Bedrock was due to complete by 10 November 2026; the help page does not yet say it has. From 16 November 2026 text from Opus 4.6, Opus 4.5, Sonnet 4.5 and Haiku 4.5 is watermarked too on supported platforms; a non-default temperature, top\_p or top\_k might drop it (release notes). It is applied at the model level ([how Claude marks AI-generated content](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content), [text watermark](https://platform.claude.com/docs/en/build-with-claude/text-watermark)).
-- **Enterprise admin and security controls (5 November 2026):** inference hooks (prompt and pre-tool-call) are generally available. A security center, centralized management, Claude Desktop settings management, signing a member out everywhere through the Admin API, and a self-serve IP allowlist in the Console are in beta. An EDR sensor in Cowork is in beta for Team and Enterprise on macOS and Windows ([announcement](https://claude.com/resources/articles/claude-enterprise-security-updates), [IP allowlist](https://platform.claude.com/docs/en/manage-claude/ip-allowlist)).
+- **Usage Policy:** check it before automating campaigns, surveillance, security research or hardware Claude controls; these have specific rules, and flagged cryptanalysis work can switch to an older model ([policy update](https://www.anthropic.com/news/2026-usage-policy-update)).
+- **AI-content marking:** text from most current models carries an invisible watermark that survives copying but not all editing, and generated images carry C2PA Content Credentials ([how Claude marks content](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content)).
+- **Enterprise admins:** the security center reviews your controls in one place; inference hooks, centralized management, IP allowlists, sensitivity-label blocking and Claude Security (repository scanning) are the main tools ([Enterprise security updates](https://claude.com/resources/articles/claude-enterprise-security-updates)).
 
 ### Making automation reliable
 
@@ -556,16 +589,16 @@ Third-party facts, last checked September 2026; free tiers change often, so chec
 
 ## Models, effort & thinking
 
-Last verified 4 December 2026. Use the newest model in each tier: every current model costs the same or less per token than the one it replaced (prices in Plans & pricing). The example tasks below illustrate Anthropic's guidance; they aren't tested results.
+Last verified 22 December 2026. Use the newest model in each tier: every current model costs the same or less per token than the one it replaced (prices in Plans & pricing). The example tasks below illustrate Anthropic's guidance; they aren't tested results.
 
 ### Quick picker
 
 | If the task is… | Start with | Effort |
 | --- | --- | --- |
 | Simple, repetitive or high-volume | Haiku 5.5 | Low–Medium (default Medium) |
-| Everyday work: a query, a report section, a small fix, a document | Sonnet 5.5 | Low–Medium (default Medium in the apps and Claude Code) |
-| Complex: multi-step logic, several files, unclear requirements | Opus 5.5 | Medium (its default) |
-| Hard and high-stakes, where Opus 5.5 at High still falls short | Fable 5.2 | High (API default; Medium in the apps and Claude Code) |
+| Everyday work: a query, a report section, a small fix, a document | Sonnet 5.6 | Low–Medium (default Medium in the apps and Claude Code) |
+| Complex: multi-step logic, several files, unclear requirements | Opus 5.6 | Medium (its default) |
+| Hard and high-stakes, where Opus 5.6 at High still falls short | Fable 5.2 | High (API default; Medium in the apps and Claude Code) |
 
 **Escalation rule ([Anthropic](https://claude.com/blog/claude-model-and-effort-level-in-claude-code)):** if Claude had the context but still got it wrong, move up a model tier. If it cut corners (skipped a file, didn't check its work, stopped early), raise the effort instead.
 
@@ -573,7 +606,7 @@ Last verified 4 December 2026. Use the newest model in each tier: every current 
 
 #### Fable 5.2: toughest challenges
 
-Released 9 November 2026 as the same underlying model as Mythos 5.2, at a lower price than Fable 5.1 and with output up to 30% faster ([announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2)). It has a 1M-token context window, 128K max output and always-on adaptive thinking ([release notes](https://platform.claude.com/docs/en/release-notes/overview)). Anthropic's advice is to start at High, the API default, and step down to Medium or Low once quality holds ([effort docs](https://platform.claude.com/docs/en/build-with-claude/effort)); the apps and Claude Code default to Medium (announcement). Anthropic still recommends Opus 5.5 as the daily driver. Which plans include it is in Plans & pricing.
+Released 9 November 2026 as the same underlying model as Mythos 5.2, at a lower price than Fable 5.1 and with output up to 30% faster ([announcement](https://www.anthropic.com/claude-fable-and-mythos-5-2)). It has a 1M-token context window, 128K max output and always-on adaptive thinking ([release notes](https://platform.claude.com/docs/en/release-notes/overview)). Anthropic's advice is to start at High, the API default, and step down to Medium or Low once quality holds ([effort docs](https://platform.claude.com/docs/en/build-with-claude/effort)); the apps and Claude Code default to Medium (announcement). Which plans include it is in Plans & pricing.
 
 **Best at:** problems that need sustained, deep reasoning across a lot of material, where cheaper models plateau.
 
@@ -583,13 +616,13 @@ Released 9 November 2026 as the same underlying model as Mythos 5.2, at a lower 
 | High (recommended start) | Designing a new data model or architecture from scratch. A long autonomous refactor of interdependent modules. Root-causing an intermittent bug nobody has pinned down. |
 | Extra high (XHigh) / Max | Only for the most capability-sensitive work, when High is close but not quite right and the result is worth the cost. |
 
-**Avoid for:** routine work; see the Opus 5.5 benchmark note below.
+**Avoid for:** routine work.
 
-#### Opus 5.5: the workhorse for complex work
+#### Opus 5.6: the current Opus
 
-Anthropic describes it as a daily driver for serious coding and knowledge work ([Claude Opus](https://www.anthropic.com/claude/opus)). Default effort is Medium; thinking is adaptive and always on, and effort controls how much it thinks ([docs](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5)).
+**Anthropic’s starting point for most workloads** ([choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)). 1M-token context window, 128K max output, knowledge to October 2026 ([overview](https://platform.claude.com/docs/en/models/opus-5-6/overview)). Default effort is Medium; thinking is always on. It requires 30-day data retention, which matters only to organisations with zero data retention: unless they’re eligible, they stay on Opus 5.5 ([changelog](https://claude.com/changelog/claude-opus-5-6-data-retention)). In the apps and Claude Code on paid plans; on Enterprise an owner turns it on in Organization settings > Models. Model ID: `claude-opus-5-6`.
 
-**Best at:** multi-step coding and analysis, long agentic tasks, and work that needs judgment. At its default Medium effort it outscored both Opus 5 and Fable 5.1 at Max on CursorBench, Anthropic's test of ambiguous multi-file coding tasks. A tester quoted by Anthropic reported 20–25% fewer output tokens than Opus 5 at High.
+**Best at:** multi-step coding and analysis, long agentic tasks, and work that needs judgment.
 
 | Effort | Typical examples |
 | --- | --- |
@@ -598,22 +631,22 @@ Anthropic describes it as a daily driver for serious coding and knowledge work (
 | High | Changes spanning many files. Optimising a slow query on a large table. Migrating logic between systems. Ambiguous requirements that need interpreting. |
 | Extra high (XHigh) / Max | Rarely; only if High fails and moving up to Fable 5.2 isn't an option. |
 
-**Avoid for:** pure formatting or bulk text work, where Sonnet 5.5 or Haiku 5.5 are cheaper and just as good.
+**Avoid for:** pure formatting or bulk text work, where Sonnet 5.6 or Haiku 5.5 is cheaper and just as good.
 
-#### Sonnet 5.5: best value for everyday work
+#### Sonnet 5.6: the current Sonnet
 
-Released 28 September 2026 at Sonnet 5's price. Anthropic says it needs far fewer tokens than Sonnet 5 for the same work, costing up to 30% less per task ([Anthropic](https://www.anthropic.com/claude-sonnet-5-5)). It has a 1M-token context window and 128K max output ([docs](https://platform.claude.com/docs/en/models/sonnet-5-5/overview)). Default effort is Medium in the apps and Claude Code, and High on the API. Its effort levels are recalibrated, so a level doesn't match the same level on Sonnet 5. Anthropic's starting points: Medium for agentic coding, Medium or Low for chat ([effort docs](https://platform.claude.com/docs/en/build-with-claude/effort)). Model ID: `claude-sonnet-5-5`.
+**The value pick for well-scoped work,** at half Opus’s price per token, and the default on the Free plan ([announcement](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)). 1M-token context window, 128K max output, knowledge to October 2026 ([overview](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)). Default effort is Medium; thinking is always on. Effort levels behave differently from Sonnet 5.5’s, so re-test the level you used ([what’s new](https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6)). Anthropic says it costs about 10% more than 5.5 in Claude Code at default levels. Model ID: `claude-sonnet-5-6`.
 
 **Best at:** well-scoped everyday tasks, fixing bugs, and polished documents, slides and spreadsheets; also the bulk of standard coding, SQL, reports and drafting.
 
 | Effort | Typical examples |
 | --- | --- |
 | Low | A straightforward query with a couple of joins. Summarising a document. Drafting an email or status update. Turning a spec into a checklist. |
-| Medium (default in apps and Claude Code) | A query with grouping, date logic and CASE rules. Fixing a bug in an existing script. Writing test cases. Cleaning messy data. A polished report, slide deck or spreadsheet. |
-| High | Tricky debugging where the cause isn't obvious. Subtle business rules, such as counting each customer once across duplicate records. If High still struggles, switch to Opus 5.5. |
-| Extra high (XHigh) / Max | Avoid for everyday work; test it on your own task first. |
+| Medium (default) | A query with grouping, date logic and CASE rules. Fixing a bug in an existing script. Writing test cases. Cleaning messy data. A polished report, slide deck or spreadsheet. |
+| High | Tricky debugging where the cause isn't obvious. Subtle business rules, such as counting each customer once across duplicate records. If High still struggles, switch to Opus 5.6. |
+| Extra high (XHigh) / Max | Avoid; Opus 5.6 at Medium is usually the better step up. |
 
-**Avoid for:** long autonomous tasks across many files that need careful judgment; use Opus 5.5.
+**Avoid for:** long autonomous tasks across many files that need careful judgment; use Opus 5.6.
 
 #### Haiku 5.5: fastest and cheapest, now with effort levels
 
@@ -626,20 +659,9 @@ Released 7 October 2026 for high-volume, cost-sensitive work ([Anthropic](https:
 | Low | Chat, short tool tasks, simple high-volume requests |
 | Medium (default) | The starting point, including agentic coding |
 | High | Knowledge work, longer agent tasks, strict instruction following |
-| Extra high (XHigh) / Max | Only where your own tests show a gain; compare with Sonnet 5.5 first |
+| Extra high (XHigh) / Max | Only where your own tests show a gain; compare with Sonnet 5.6 first |
 
 **Avoid for:** judgment-heavy, multi-step work across large codebases.
-
-#### Haiku 4.5: previous small model
-
-Superseded for new work: Anthropic now suggests starting with Haiku 5.5 ([choosing a model](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)). It has **no effort levels**: its only control is the Extended thinking toggle. Still active and not deprecated, though the earliest retirement date on the deprecations page (not sooner than 15 October 2026) has passed; Anthropic gives at least 60 days' notice before a retirement ([model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations)).
-
-| Setting | Typical examples |
-| --- | --- |
-| Extended off | Extracting fields from text (dates, IDs, names). Classifying items into fixed categories, such as tagging support tickets. Reformatting data (CSV to JSON). Short factual answers. Simple queries on a known schema. Filling a template. |
-| Extended on | Small logic steps, such as checking a list against a set of rules. |
-
-If a task needs more than that, Sonnet 5.5 at Low is usually better and only slightly dearer. **Avoid for:** judgment, multi-step reasoning or large codebases.
 
 ### Older models
 
@@ -647,13 +669,16 @@ Older models make sense only as a fixed baseline, for reproducing past results, 
 
 | Model | Status | When it still makes sense |
 | --- | --- | --- |
+| Opus 5.5 | Superseded by Opus 5.6 (same price) | Organisations with zero data retention that can’t use Opus 5.6; Enterprise until 5.6 is turned on |
+| Sonnet 5.5 | Superseded by Sonnet 5.6 (same price) | API workflows that need up-front thinking off, or that you haven’t re-tested |
+| Haiku 4.5 | Superseded by Haiku 5.5; active, not deprecated | Fixed baselines. No effort levels, only an Extended thinking toggle |
 | Sonnet 5 | Superseded by Sonnet 5.5 (same price, fewer tokens per task) | Existing workflows only. Default effort is High in the API and Claude Code, so set it explicitly |
 | Fable 5.1 / Fable 5 | Superseded by Fable 5.2 (prices in Plans & pricing) | Reproducing old results |
 | Opus 5 | Superseded by Opus 5.5 (stronger and cheaper) | Existing workflows. Changing effort doesn't reliably shorten its answers, so ask for length in the prompt |
 | Opus 4.8 / 4.7 | Superseded by Opus 5.5 | Fixed baselines. Recommended coding effort XHigh |
-| Opus 4.6 / Sonnet 4.6 | Active; older tokenizer (Plans & pricing). Sonnet 4.6 leaves the apps' model selector on 8 December 2026 (Free, Pro, Max, Ultra) | Fixed baselines only (prices in Plans & pricing) |
-| Opus 4.5 | Active; deprecated 23 November 2026, retirement tentatively 22 January 2027 (replacement Opus 5.5) | Fixed baselines only |
-| Sonnet 4.5 | Retired on the API 30 November 2026 (requests return an error). Replacement: Sonnet 5.5 | None |
+| Opus 4.6 / Sonnet 4.6 | Active; older tokenizer (Plans & pricing). Sonnet 4.6 left the apps' model selector on 8 December 2026 (Free, Pro, Max, Ultra) | Fixed baselines only (prices in Plans & pricing) |
+| Opus 4.5 | Active; deprecated 23 November 2026, retires 22 January 2027 (replacement Opus 5.6, or Opus 5.5 if Opus 5.6’s data-retention requirement can’t be met) | Fixed baselines only |
+| Sonnet 4.5 | Retired on the API 30 November 2026 (requests return an error). Replacement: Sonnet 5.6 | None |
 | Opus 3, Sonnet 3.x, Haiku 3.x | Retired (Opus 3 on 5 January 2026; Sonnet 3.7 and Haiku 3.5 on 19 February 2026) | None |
 
 ### Effort levels
@@ -676,14 +701,18 @@ Effort is a behavioural signal, not a hard budget: at Low, Claude still thinks o
 | Model | Apps | Claude Code | API |
 | --- | --- | --- | --- |
 | Fable 5.2 | Medium | Medium | High |
+| Opus 5.6 | Medium | Medium | Medium |
+| Sonnet 5.6 | Not confirmed | Medium | Medium |
 | Opus 5.5 | Medium | Medium | Medium |
 | Sonnet 5.5 | Medium | Medium | High |
 | Haiku 5.5 | Medium | Medium | Medium |
 | Sonnet 5, Opus 5 and older | — | High (XHigh on Opus 4.7) | High |
 
-API defaults are from the effort docs and Claude Code defaults from Claude Code's model configuration page; the Sonnet 5.5 app default and Fable 5.2's app and Claude Code defaults are in their launch posts, and other app defaults are as shown in the apps' Effort menu (not on an official page).
+API and Claude Code defaults come from the effort docs and Claude Code's model configuration page. Most app values are the level the apps' Effort menu marks Default or Recommended, which no official page lists per model.
 
-- **Changing effort mid-conversation** invalidates the prompt cache on the API unless you use per-message effort (beta). In Claude Code, changing effort keeps the cache on Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.1 (Claude Code prompt caching page).
+- **Lower the effort before you change to an older or smaller model.** Anthropic says a frontier model at Low or Medium often beats an older one at High or Max. To find your level, run a regular task at the default, then one level lower, and compare ([effort tutorial](https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat), written before 5.6).
+- **Changing effort mid-conversation** invalidates the prompt cache on the API unless you use per-message effort (beta). In Claude Code, switching models always loses the cache, but changing effort keeps it on Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5, and Fable 5.1 and later (Claude Code prompt caching page).
+- **Admin lock:** from 8 December 2026 admins can lock the effort level for the whole organisation in Claude Code with the managed setting `lockedEffortLevel` (v2.1.340; Claude changelog).
 
 ### Thinking
 
@@ -691,7 +720,9 @@ On current models thinking is adaptive: effort sets how much the model thinks. A
 
 | Model | Effort levels in the apps | Thinking in the apps | Thinking on the API |
 | --- | --- | --- | --- |
-| Fable 5.1 (Fable 5.2: always on via the API; not yet in the apps' help article) | Low, Medium, High, Extra high, Max | Always on | Always on |
+| Fable 5.2 / 5.1 | Low, Medium, High, Extra high, Max | Always on | Always on |
+| Opus 5.6 | Same five | Can’t be turned off | Always on; can’t be disabled (disabled returns an error) |
+| Sonnet 5.6 | Same five | Can’t be turned off | Always on; can’t be turned off (a breaking change from Sonnet 5.5) |
 | Opus 5.5 | Same five | Always on (adaptive) | Always on |
 | Sonnet 5.5 | Same five | Adaptive, on by default; can't be turned off | Lowest setting thinks only between tool calls (Low–High); adaptive at XHigh and Max |
 | Haiku 5.5 | Same five | Adaptive; can't be turned off | Can be turned off at High or below, not at XHigh or Max |
@@ -700,23 +731,12 @@ On current models thinking is adaptive: effort sets how much the model thinks. A
 
 ### Token consumption
 
-Anthropic doesn't publish a ranking of tokens used per task across models. Per-token prices are exact (Plans & pricing); the rest is estimated.
-
-| Tier (same task, fewest tokens first) | Model | Evidence | Confidence |
-| --- | --- | --- | --- |
-| Lowest | Haiku 5.5 / 4.5 | Short answers, little thinking | Low (inferred) |
-| Low | Sonnet 5.5 | Up to 30% less per task than Sonnet 5 (Anthropic); at Medium it beat Sonnet 5's best Terminal-Bench score for under a tenth of the cost per task (Anthropic) | Medium |
-| Low | Opus 5.5 | About 40% fewer calls than Opus 5 on command-line tasks, per a tester quoted by Anthropic ([Anthropic](https://www.anthropic.com/claude/opus)); but it thinks more per turn than Opus 5 at the same effort, most of all at XHigh and Max | Medium |
-| Baseline | Opus 5 / 4.8 / 4.7, Sonnet 5 | Newer tokenizer (Plans & pricing); Opus 4.7 scopes its work to the effort level more strictly than 4.6, especially at Low and Medium | Medium |
-| Mixed | Opus 4.6 / Sonnet 4.6 | Older tokenizer (Plans & pricing); Opus 4.6 sticks to low effort less strictly than 4.7 | Medium |
-| Unknown | Fable 5.1 | No published comparison | — |
+Anthropic publishes per-token prices (Plans & pricing) but no ranking of tokens per task, so price alone doesn't tell you what a job costs. A stronger model that finishes in fewer turns can be the cheaper one.
 
 Tokens rise from Low to Max, but not by the same amount on every model, and XHigh uses meaningfully more than High. Turning thinking off (where possible) saves the thinking tokens, but effort still sets text length and tool calls; no published figure says how many tokens thinking adds, so measure it on your own tasks (Benchmarking).
 
 ### Common mistakes
 
-- **Max "to be safe."** Usually slower and dearer with no quality gain.
-- **Raising effort when the model lacks capability.** If Sonnet 5.5 at High still gets it wrong, switch to Opus 5.5 at Medium.
 - **Using Opus or Fable for text jobs.** Summaries, emails and formatting rarely benefit.
 - **Comparing raw token counts across model generations.** Tokenizers differ; compare cost instead.
 - **Assuming controls carry over.** Each new model can have different effort levels, defaults and thinking options.
@@ -724,7 +744,7 @@ Tokens rise from Low to Max, but not by the same amount on every model, and XHig
 
 ## Usage & limits
 
-Last verified 27 November 2026. Every turn resends the whole conversation, so usage grows with context size, not message count. All surfaces (chat, Cowork, Claude Code, Desktop) draw from the same limits ([help center](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)).
+Last verified 22 December 2026. All surfaces (chat, Cowork, Claude Code, Desktop) draw from the same limits ([help center](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)).
 
 ### How the limits work
 
@@ -733,37 +753,41 @@ Last verified 27 November 2026. Every turn resends the whole conversation, so us
 | Session | Resets every five hours; the window starts with your first message (send it at 10:00 and it runs until 15:00). Each plan's allowance is a multiple of Pro's (Plans & pricing). Verified Ultra accounts have none: no Current session bar means the account is verified ([Ultra plan](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)) | Settings > Usage: bar and time left |
 | Weekly | One limit across all models on paid plans. Resets at a fixed time assigned to your account, with the full allowance each cycle. It adds up across sessions and locks you out until it resets, even if the current session has room left, so it is often the real limit | Settings > Usage: bar and reset time |
 | Fable | Fable use counts toward the weekly limit and draws it down faster; Max and Ultra also show a separate weekly Fable bar (which plans include Fable: Plans & pricing) | Settings > Usage |
-| Length (context window) | How much one conversation can hold; up to 1M tokens on the newest models on paid plans; 500K or 200K on others | Per conversation |
+| Length (context window) | How much one conversation can hold; on paid plans in chat, 1M tokens on Fable 5.1 and later, Opus 5 and later, Sonnet 5 and later and Haiku 5.5, and 500K or 200K on older models. Sonnet 5.5 and 5.6 have 500K in Cowork, and everywhere once chat and Cowork are merged; Haiku 5.5 has 500K in Cowork ([context windows](https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans)) | Per conversation |
 
 - **No published numbers.** Anthropic doesn't state limits in tokens or messages, and may limit usage in other ways (e.g. weekly or monthly caps, or by model or feature).
-- **Claude Code's five-hour limits doubled** on 6 May 2026 for Pro, Max, Team and seat-based Enterprise ([Anthropic](https://www.anthropic.com/news/higher-limits-spacex)).
 - **Team limits are per member**, so one person running out doesn't affect anyone else.
 - **Past the limit:** wait for the reset, or buy usage credits (Pro, Max, Ultra, Team, seat-based Enterprise), which bill at API rates.
-- **Know your own costs:** note the session and weekly percentages before and after typical tasks. It's the only way to learn what your work actually costs.
+- **Free limit resets:** Anthropic occasionally gives eligible plans a reset you use when you choose. It appears under Settings > Usage > Limit resets with its expiry date, on web, desktop and mobile. A reset is 5-hour, weekly or Fable-only; it can’t be undone, and unused ones are lost if you cancel or downgrade ([limit resets](https://support.claude.com/en/articles/17007452-what-is-a-limit-reset)).
+- **Temporary offers:** around launches and holidays, usage may count at a lower rate or credits may be added for a set period. Offers usually differ by plan and by when the account began, and don’t cover usage credits or the API unless they say so.
+- **When to use a reset (this guide’s advice):** when the weekly bar is nearly full, your normal reset is still days away and real work is waiting. Your normal reset time doesn’t move, so a reset used just before it is wasted. Never let one expire unused.
 
 ### What uses up your limits
 
 Anthropic lists: conversation length and complexity, attached files, the features you use, the model, and the effort level. Long chats that trigger automatic context management use more of your limit than a fresh chat.
 
 - **Surface:** a single Cowork task or Claude Code debugging session can use far more tokens than chat, because each turn carries file contents, tool calls and multi-step reasoning.
-- **Default model:** Anthropic's [Enterprise consumption guide](https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide) calls it one of the most direct levers, because the default is what people end up running. On API plans, Claude Code's costs page notes that unexpectedly high spend usually traces back to long sessions that were never cleared, or to Opus left as the default.
+- **Default model:** one of the most direct levers, because the default is what people end up running ([Enterprise consumption guide](https://support.claude.com/en/articles/14782391-claude-enterprise-consumption-guide)).
 - **Thinking:** thinking tokens bill as output, and default thinking can run to tens of thousands of tokens per request on some models.
 - **Memory:** its token cost isn't published. It likely adds a little context per chat but saves re-explaining, so keep it on and pruned.
+- **Features that run many steps:** Research, project threads, file creation, 3D Builds and long Cowork tasks use more than a chat reply. Viewing your monthly recap doesn’t count.
 
 ### Habits that stretch your limits
 
 #### Chat and Cowork
 
-- **Match model and effort to the task** (the 10 rules and Models, effort & thinking).
 - **Paste only what's relevant.** Excerpts beat whole documents; attach files only when Claude needs their contents, and don't re-upload the same files to new chats.
 - **Combine related questions** into one message and refer back to earlier context instead of repeating it. Use projects for anything you reuse: project content is cached and counts less against your limits when reused, though caches expire after inactivity ([usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)).
 - **Summarise before switching.** For a long single-topic chat, ask for a compact summary and continue in a fresh chat; start a new chat when a long one nears your limit.
 - **Keep any local Cowork folder lean**; Claude reads it for context before tasks.
+- **Say when you only want a quick answer.** In Cowork and the merged experience Claude may otherwise make a file or run a multi-step task ([get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)).
+- **With many connectors, set Tool access to On demand** (Extensions › Connectors).
 
 #### Claude Code
 
 | Habit | Why |
 | --- | --- |
+| Pick the model at the start of a session | Switching later loses the cache (Models › Effort levels). The main conversation’s cache lasts one hour within plan usage, but five minutes on usage credits and for subagents (Claude Code prompt caching page) |
 | `/clear` between unrelated tasks | Stale history is billed on every turn; `/clear` is free |
 | `/compact Keep: <decisions>` when you need continuity | Summarises history, but is itself a large request; run it while the cache is warm |
 | Leave idle compaction on (terminal) | A 200K+ token conversation idle for about 54 minutes is compacted before its one-hour cache expires, so the next message doesn't reprocess it all; `"idleCompaction": false` (v2.1.290+) or `/config` turns it off ([changelog](https://code.claude.com/docs/en/changelog), [settings](https://code.claude.com/docs/en/settings-reference)) |
@@ -787,9 +811,18 @@ Anthropic lists: conversation length and complexity, attached files, the feature
 
 ### Timing
 
-- **No official page names peak hours** for chat or Cowork. On 6 May 2026 Anthropic doubled Claude Code's five-hour limits and removed Claude Code's peak-hour limit reduction for Pro and Max ([Anthropic](https://www.anthropic.com/news/higher-limits-spacex)).
+- **No official page names peak hours** for chat or Cowork; treat advice to avoid certain hours as unconfirmed.
 - **Use the reset:** start big jobs right after your 5-hour window resets, and keep an eye on the weekly bar.
-- **Session starter (inference from the first-message rule, not an Anthropic tip):** the 5-hour period starts when you send your first message and resets in full five hours later ([help center](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)). If your hours are fixed, a short message sent before work starts (for example a scheduled task asking for a one-word reply) moves the reset into your working day, so you can get more than one fresh window across it. It adds no weekly usage, so it helps only if you hit the 5-hour limit before the weekly one. No official page says whether scheduled runs count toward limits or addresses the practice, so check your usage bar after trying it.
+- **Session starter (inference from the first-message rule, not an Anthropic tip):** the 5-hour period starts when you send your first message and resets in full five hours later ([help center](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)). If your hours are fixed, a short message sent before work starts (for example a scheduled task asking for a one-word reply) moves the reset into your working day, so you can get more than one fresh window across it. It adds no weekly usage, so it helps only if you hit the 5-hour limit before the weekly one. The starter run itself uses a little of your limits (Setup & settings › Scheduled tasks), and no official page addresses the practice, so check your usage bar after trying it.
+
+### A 10-minute monthly tune-up
+
+1. **Settings > Usage:** note the weekly bar, use any free limit reset before it expires, and check that your usage-credit cap is what you want.
+2. **Default model and effort:** try your most common task one effort level lower; keep the lower level if the result holds.
+3. **Plugins page:** remove connectors, plugins and skills you haven’t used.
+4. **Settings > Your Claude:** read your instructions and stored memory, and delete what is stale or said twice.
+5. **Projects:** remove unused files, shorten instructions, and archive finished projects.
+6. **Scheduled tasks:** delete the ones you no longer read, and check each one’s model, connectors and approval setting.
 
 ### Worst habits
 
@@ -861,7 +894,7 @@ Get-Content prompt.txt -Raw | claude -p --model <model-id> --effort <level> --ma
 
 ### Optional: a benchmark hub project
 
-A Claude Project with memory can run the whole method for you: it keeps a ledger, decides every next step, and you only run commands and paste results back. It asks one question up front, which models to exclude, and accepts `exclude <model>` or `include <model>` later. Use Opus 5.5 at Medium for setup, scoring and reports, and Sonnet 5.5 at Medium for routine runs.
+A Claude Project with memory can run the whole method for you: it keeps a ledger, decides every next step, and you only run commands and paste results back. It asks one question up front, which models to exclude, and accepts `exclude <model>` or `include <model>` later. Use Opus 5.6 at Medium for setup, scoring and reports, and Sonnet 5.6 at Medium for routine runs.
 
 **Context pack prompt** (run in each existing project):
 
@@ -885,7 +918,7 @@ You are my model benchmark hub. Goal: find the best model + effort + thinking se
 
 AUTONOMY
 - The only question you ever ask is the one-time model exclusion question in START. Otherwise decide from the ledger and project files; if something is missing, state your assumption in one line and carry on.
-- Start every reply with the session type (setup / run / scoring / report). Setup, scoring and report sessions run on Opus 5.5; say in one line if the next chat needs a different model.
+- Start every reply with the session type (setup / run / scoring / report). Setup, scoring and report sessions run on Opus 5.6; say in one line if the next chat needs a different model.
 
 WHERE TESTS RUN
 - Claude Code headless, signed in with my subscription. Each run gets a fresh folder copied from the benchmark's inputs folder.
@@ -913,7 +946,7 @@ START
 
 ## Plans & pricing
 
-Last verified 16 November 2026. Per week, Max and Ultra buy about the same usage per dollar as Pro; Ultra (formerly Max 20x) adds no 5-hour limit for verified accounts rather than more usage per dollar. Team weekly multiples aren't published.
+Last verified 11 December 2026; plan prices, API prices, Fable access and credits checked 22 December. Per week, Max and Ultra buy about the same usage per dollar as Pro; Ultra (formerly Max 20x) adds no 5-hour limit for verified accounts rather than more usage per dollar. Team weekly multiples aren't published.
 
 ### Plans: per-session usage vs price
 
@@ -932,8 +965,9 @@ Usage is each plan's 5-hour session allowance as a multiple of Pro's. "Usage per
 - **Annual billing** gives about 18–25% more usage per dollar on Pro and Team. Team Premium on annual billing costs the same as Max but gives 6.25× instead of 5×; Team needs at least two members.
 - **Not in the table:** Team weekly limits and Fable's faster drain, so real capacity can differ from these ratios. Your model, effort, chat length, attached files and tools decide how many tasks fit in an allowance (Usage & limits).
 - **Usage credits** on Pro, Max, Ultra, Team and seat-based Enterprise bill at API rates once included usage runs out; credits bought from 7 December 2026 expire 12 months after purchase, while earlier ones don't expire ([manage usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)).
+- **Usage bundles** are discounted credits on Pro, Max, Ultra and Team (up to $2,000 a month for individuals, $3,000 a month per Team); sizes and discounts aren’t published ([usage bundles](https://support.claude.com/en/articles/14246112-buy-usage-bundles)). On Team, only an owner can turn credits on, in Organization settings > Usage ([Team credits](https://support.claude.com/en/articles/12005970-manage-usage-credits-for-team-and-seat-based-enterprise-plans)).
 - **Monthly API credits (from 7 October 2026 for Max and Team):** Max includes $100 a month, Ultra $200, and Team $20 per Standard and $100 per Premium seat, pooled and capped at $500, for your own apps and agents on the Claude Platform, on any model. Claim them by linking a Claude Console organization under Settings > Billing (Max, Ultra) or Organization settings > Billing (Team). Unused credits expire at the end of each billing cycle. They don't cover interactive Claude Code or extra usage ([monthly API credits](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans), [release notes](https://support.claude.com/en/articles/12138966-release-notes)).
-- **Enterprise:** $20 per seat a month plus usage at API rates, billed annually, 20-seat minimum (plans & pricing page). Spend controls from 28 October 2026: pooled group budgets give a group one monthly budget, and a member stops at whichever runs out first, the group's or their own; billing admins get alerts at 50%, 75%, 95% and 100%. Smart reports group a sample of transcripts into workstreams with spend per workstream, and in-app surveys collect feedback. From 6 November 2026, project tags (beta) let eligible organisations tag projects with a cost code and see spend by tag under Organization settings > Usage > Spend by project; Claude Code needs `attributionProject` in settings.json (v2.1.305 or later) ([track spend by project](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)). Budgets and reports ([announcement](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)).
+- **Enterprise:** $20 per seat a month plus usage at API rates, billed annually, 20-seat minimum (plans & pricing page). Spend controls from 28 October 2026: pooled group budgets give a group one monthly budget, and a member stops at whichever runs out first, the group's or their own; billing admins get alerts at 50%, 75%, 95% and 100%. Smart reports group a sample of transcripts into workstreams with spend per workstream, and in-app surveys collect feedback. Project tags (generally available from 18 December 2026) let eligible organisations tag projects, chats and sessions with a cost code and see spend by tag under Organization settings > Usage > Spend by project; Claude Code needs `attributionProject` in settings.json (v2.1.305 or later) ([track spend by project](https://support.claude.com/en/articles/18251257-track-spend-by-project-with-tags)). Budgets and reports ([announcement](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets)).
 - **Startups (from 6 October 2026):** startups founded in the last five years or funded in the last two can get a free year of Team with up to five Premium seats (if new to Team) and a one-time $1,000 API credit; new applications are closed for now (cohort full) ([announcement](https://claude.com/resources/articles/were-expanding-the-claude-startups-program-to-help-founders-build)). Verified nonprofits on Team get about 90% off seats in low- and middle-income countries ([announcement](https://claude.com/resources/articles/expanding-claude-for-nonprofits)).
 - **Mythos** is limited-access (Project Glasswing and the Cyber Verification Program for qualifying security professionals), not a public plan option.
 - **Claude Marketplace:** from 4 November 2026 it adds partner agents and products in security, developer infrastructure, creative and productivity (such as Datadog, Netlify, Asana, Glean and Zoom); eligible Enterprise customers can apply part of their committed Anthropic spend to them ([announcement](https://claude.com/resources/articles/new-agents-and-products-claude-marketplace)).
@@ -946,9 +980,11 @@ Per million tokens, from Anthropic's [pricing page](https://platform.claude.com/
 | --- | --- | --- | --- |
 | Haiku 5.5 (prompts up to 100K / over 100K) | $0.10 / $0.50 | $0.50 / $2.50 | $0.01 / $0.05 |
 | Haiku 4.5 | $1 | $5 | $0.10 |
+| Sonnet 5.6 (from 21 Dec 2026) | $2 | $10 | $0.10 |
 | Sonnet 5.5 | $2 | $10 | $0.10 |
 | Sonnet 5 | $2 | $10 | $0.20 |
 | Sonnet 4.6 | $3 | $15 | $0.30 |
+| Opus 5.6 (from 21 Dec 2026) | $4 | $20 | $0.20 |
 | Opus 5.5 | $4 | $20 | $0.20 |
 | Opus 5.5 fast mode (out of research preview from 15 Oct 2026; also on Claude Models on Google Cloud and Microsoft Foundry) | $8 | $40 | — |
 | Opus 5 / 4.8 / 4.7 / 4.6 | $5 | $25 | $0.50 |
@@ -957,9 +993,10 @@ Per million tokens, from Anthropic's [pricing page](https://platform.claude.com/
 | Fable 5.1 | $10 | $50 | $0.25 |
 | Fable 5 | $10 | $50 | $1.00 |
 
-- **Cache reads** cost 0.1× the input price on most models, 0.05× on Opus 5.5 and Sonnet 5.5, and 0.025× on Fable 5.2 and 5.1. On cache-heavy work, Sonnet 5.5 costs half as much as Opus 5.5 (its cache reads were halved to $0.10 on 7 October 2026, per the release notes); Fable 5.2's cache reads cost the same as Opus 5.5's, though its input and output cost twice as much.
+- **Cache reads** cost 0.1× the input price on most models, 0.05× on Opus 5.6, Opus 5.5, Sonnet 5.6 and Sonnet 5.5, and 0.025× on Fable 5.2 and 5.1. On cache-heavy work, Sonnet 5.5 costs half as much as Opus 5.5 (its cache reads were halved to $0.10 on 7 October 2026, per the release notes); Fable 5.2's cache reads cost the same as Opus 5.5's, though its input and output cost twice as much.
 - **Prompt caching:** the default cache lifetime is 5 minutes, with a 1-hour option; writes cost 1.25× the input price for 5 minutes, 2× for 1 hour. Put stable content (tools, system prompt, documents) first ([prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 - **Batch API:** 50% off input and output for non-urgent work; it stacks with caching ([batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)).
 - **Tokenizers differ:** the 4.7+ tokenizer produces about 30% more tokens for the same text (Haiku 5.5 vs Haiku 4.5 included), so compare cost per task, not tokens.
 - **Haiku 5.5 has a prompt-length tier:** prompts over 100K tokens cost 5× its base rates. It is the only current model priced this way.
-- **Fast mode:** Fable 5.2 has fast mode from launch (up to 2.5× faster output, no beta header; Mythos fast mode is limited to Verification Program organisations). Opus 5.5 also has fast mode ([fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)).
+- **Fast mode:** Fable 5.2 has fast mode from launch (up to 2.5× faster output, no beta header; Mythos fast mode is limited to Verification Program organisations). Opus 5.5 also has fast mode, and Opus 5.6 has it on Claude Models on Google Cloud at $8 input and $40 output, per its launch post (elsewhere speed “fast” returns an error; its rates aren’t on the pricing page yet) ([fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode)).
+- **Fast mode on a subscription:** in Claude Code, fast mode draws from usage credits; from v2.1.345 (10 December 2026) Claude Code says so at startup and in /fast (Claude Code changelog).

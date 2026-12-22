@@ -12,8 +12,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src/guides/claude-guide-v2.md');
 const OUT = path.join(ROOT, 'tools/claude-guide.pdf');
 const md = fs.readFileSync(SRC, 'utf8').replace(/\r\n/g, '\n');
-const verified = (md.match(/\*\*Last verified:\*\*\s*(\d{4}-\d{2}-\d{2})/) || [])[1];
-if (!verified) throw new Error('no "Last verified" date in the markdown');
+const verified = (md.match(/\*\*Last (?:verified|updated):\*\*\s*(\d{4}-\d{2}-\d{2})/) || [])[1];
+if (!verified) throw new Error('no "Last updated" date in the markdown');
 
 marked.setOptions({ gfm: true, breaks: true });
 const body = marked.parse(md);
@@ -62,13 +62,13 @@ pages.forEach((pg, i) => {
   const { width: w, height: h } = pg.getSize(), x0 = mm(13), x1 = w - mm(13), y = h - mm(11);
   pg.drawImage(icon, { x: x0, y: y - 3, width: mm(4.6), height: mm(4.6) });
   pg.drawText('The Leverage Point Co  |  Claude Usage Guide', { x: x0 + mm(8), y: y + 1, size: 7, font: mono, color: grey });
-  const right = `Checked 6 Nov to 4 Dec 2026`;
+  const right = `Updated ${new Date(verified).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}`;
   pg.drawText(right, { x: x1 - mono.widthOfTextAtSize(right, 7), y: y + 1, size: 7, font: mono, color: grey });
   pg.drawLine({ start: { x: x0, y: y - 6 }, end: { x: x1, y: y - 6 }, thickness: .5, color: rgb(.85, .83, .86) });
   const foot = 'systemyxventures.com/tools  |  one tool at a time', pn = `${i + 1} / ${pages.length}`;
   pg.drawText(foot, { x: x0, y: mm(9), size: 6.5, font: mono, color: rgb(.55, .52, .56) });
   pg.drawText(pn, { x: x1 - mono.widthOfTextAtSize(pn, 6.5), y: mm(9), size: 6.5, font: mono, color: rgb(.55, .52, .56) });
 });
-pdf.setTitle('Claude Usage Guide'); pdf.setAuthor('The Leverage Point Co'); pdf.setSubject(`Last verified ${verified}`);
+pdf.setTitle('Claude Usage Guide'); pdf.setAuthor('The Leverage Point Co'); pdf.setSubject(`Last updated ${verified}`);
 fs.writeFileSync(OUT, await pdf.save());
-console.log(`wrote tools/claude-guide.pdf (${fs.statSync(OUT).size} B), last verified ${verified}`);
+console.log(`wrote tools/claude-guide.pdf (${fs.statSync(OUT).size} B), last updated ${verified}`);

@@ -334,7 +334,7 @@ function toolPage(tool) {
   const pillar = tool.pillar || 'strategy';
   const eyebrow = meta.eyebrow || `${PILLAR_LABEL[pillar] || 'Strategy'} · ${TIER_LABEL[tool.tier] || 'Free tool'}`;
   const lede = meta.lede || esc(tool.tagline);
-  const verified = (fs.existsSync(path.join(ROOT, 'src/guides/claude-guide-v2.md')) && fs.readFileSync(path.join(ROOT, 'src/guides/claude-guide-v2.md'), 'utf8').match(/\*\*Last verified:\*\*\s*(\d{4}-\d{2}-\d{2})/)) || [];
+  const verified = (fs.existsSync(path.join(ROOT, 'src/guides/claude-guide-v2.md')) && fs.readFileSync(path.join(ROOT, 'src/guides/claude-guide-v2.md'), 'utf8').match(/\*\*Last (?:verified|updated):\*\*\s*(\d{4}-\d{2}-\d{2})/)) || [];
   const toolBody = p ? p.body.replace(/\{\{verified\}\}/g, verified[1] || '') : `<section class="wrap"><h2>Your tool</h2><p class="lead">${esc(tool.tagline)}</p>
   <a class="btn" href="${esc(tool.download_url)}">Open ${esc(tool.name)} →</a></section>`;
   const kitBlock = kit ? `
