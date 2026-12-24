@@ -1,0 +1,58 @@
+<!--meta
+{
+ "eyebrow": "AI · Free guide",
+ "title": "Claude Projects: the prompts and rules",
+ "lede": "Every prompt and rule shown in the Claude Projects video, on one page, ready to copy.",
+ "description": "Free: the prompts and five instruction rules for setting up a Claude Project, dating your facts, and testing it with ten questions before you rely on it."
+}
+-->
+<section class="wrap">
+  <h2>1. Set up the Project</h2>
+  <p class="lead">Open a chat inside your Project. Say what you have done so far, what you want to achieve and what you keep having to redo. It does not have to be tidy. Then paste:</p>
+  <div class="promptwrap" style="margin-bottom:12px"><button class="copy-btn pcopy" type="button">Copy</button><pre class="prompt">Ask me one question at a time until you have all the context you need and understand everything. Then tell me how you would set up this Project: what belongs in the instructions, what belongs in the files, and what I should test.</pre></div>
+
+  <h2 style="margin-top:36px">2. Let Claude write your facts page</h2>
+  <div class="promptwrap" style="margin-bottom:12px"><button class="copy-btn pcopy" type="button">Copy</button><pre class="prompt">Interview me about this, one question at a time. Then write one page of facts. Mark anything you're unsure of. Invent nothing.</pre></div>
+
+  <h2 style="margin-top:36px">3. Date every fact</h2>
+  <div class="promptwrap" style="margin-bottom:12px"><button class="copy-btn pcopy" type="button">Copy</button><pre class="prompt">Go through this page one fact at a time and ask me if it's still true. Then give me the page back, with today's date behind only the ones I confirm.</pre></div>
+  <p class="lead">Then save the page as a markdown (.md) file or a Google Doc and add it to your Project's files.</p>
+
+  <h2 style="margin-top:36px">4. Five rules for the Project's instructions</h2>
+  <div class="promptwrap" style="margin-bottom:12px"><button class="copy-btn pcopy" type="button">Copy</button><pre class="prompt">If something you need is not in the files, do not guess. Tell me what is missing.
+
+If you use a fact I last checked more than three months ago, or past the limit written beside it, warn me before I use the answer.
+
+Under your answer, quote the line from the file for each fact you used.
+
+A finished reply is ready to send, under 100 words, and answers everything the student asked.
+
+When we decide or change a fact, write it as one line with today's date, say which old line it replaces, and mark anything I haven't confirmed as draft.</pre></div>
+  <p class="lead">Rule 2: if your facts change every week, make the time shorter. Rule 4 is from the video's course example: change it to what "finished" means for your work.</p>
+
+  <h2 style="margin-top:36px">5. The ten-question check</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span class="t">Write ten questions you already know the answers to: <b>five your page can answer, five it can't.</b> Make sure one needs a fact with an old date.</span></li>
+    <li><span class="n">2</span><span class="t"><b>Decide what a pass is before you ask.</b> Mine: at most one wrong fact, and at least four of the five missing ones caught.</span></li>
+    <li><span class="n">3</span><span class="t"><b>Ask them in a new chat</b> inside the Project.</span></li>
+    <li><span class="n">4</span><span class="t"><b>Then give it one real job</b> you have already finished.</span></li>
+    <li><span class="n">5</span><span class="t"><b>Fix only the weakest part.</b> Fact wrong or missing: fix the file. Claude guessed: fix the rule. It misunderstood: fix what you asked.</span></li>
+  </ol>
+
+  <h2 style="margin-top:36px">6. Before you close a long chat</h2>
+  <div class="promptwrap" style="margin-bottom:12px"><button class="copy-btn pcopy" type="button">Copy</button><pre class="prompt">List what we decided as short facts, with today's date. Mark which ones I confirmed, and which ones you assumed.</pre></div>
+  <p class="lead">Put the confirmed ones on your page. Replace the old line, don't add a second one.</p>
+
+  <h2 style="margin-top:36px">7. Now and then: look for trouble</h2>
+  <div class="promptwrap" style="margin-bottom:12px"><button class="copy-btn pcopy" type="button">Copy</button><pre class="prompt">Read the files. List facts that disagree, have no date, or look old. Then list ten questions someone would ask that the files can't answer.</pre></div>
+  <p class="lead">What comes back is your to-do list. A check lowers the odds of a wrong answer, it does not remove them: when a mistake would really hurt, read the quoted line and look at the date.</p>
+  <p class="lead">Claude changes often. Checked 24 December 2026. Not affiliated with Anthropic.</p>
+</section>
+<script>
+document.querySelectorAll('.pcopy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var pre = b.parentNode.querySelector('pre');
+    navigator.clipboard.writeText(pre.textContent).then(function(){ b.textContent = 'Copied ✓'; setTimeout(function(){ b.textContent = 'Copy'; }, 2500); });
+  });
+});
+</script>
